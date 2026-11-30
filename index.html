@@ -96,7 +96,7 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
     if (p.n) { try { if (!localStorage.getItem('bm.name.' + p.u)) localStorage.setItem('bm.name.' + p.u, p.n); } catch (e) {} }
     PAY = p; setAccess(p); ROLE = p.r; MODE = p.r === 'student' ? 'student' : 'teacher'; CLASSES = p.r === 'teacher' ? (p.c || []) : null; USER = canonU(p.u); DISPLAY = p.u;
     return loadAll(p).then(function (V) {
-      VFS = V; var t = JSON.stringify(p);
+      VFS = V; if (p.r === 'teacher') { try { var mp = mkStudentsPage(); if (mp) VFS['my-students.html'] = mp; } catch (e) {} } var t = JSON.stringify(p);
       try { ss.setItem(LSK, t); if (remember) ls.setItem(LSK, t); } catch (e) {}
       signedIn();
     });
@@ -167,7 +167,7 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
     role: function () { return ROLE; },
     me: function () { return PAY ? PAY.u : ''; },
     load: function () { if (ROLE !== 'admin') return null; var K = window.BM_KEYS; return { dir: openJSON(K.dir, b64(PAY.k.admin)), roster: openJSON(K.roster, b64(PAY.k.teacher)), keys: JSON.parse(JSON.stringify(K.k)) }; },
-    payload: function (role, u, classes) { var k = { core: PAY.k.core }; if (role === 'student') k.student = PAY.k.student; else k.teacher = PAY.k.teacher; if (role === 'admin') { k.admin = PAY.k.admin; k.student = PAY.k.student; } var p = { r: role, u: u, k: k }; if (role === 'teacher') p.c = classes || []; return p; },
+    payload: function (role, u, classes) { var k = { core: PAY.k.core }; if (role === 'student') k.student = PAY.k.student; else k.teacher = PAY.k.teacher; if (role === 'admin') { k.admin = PAY.k.admin; k.student = PAY.k.student; } if (role === 'teacher') k.student = PAY.k.student; var p = { r: role, u: u, k: k }; if (role === 'teacher') p.c = classes || []; return p; },
     slot: function (u, pw, payload) { var cu = canonU(u), salt = rnd(16), nonce = rnd(24); return sha('bm|' + cu).then(function (h) { return pbkdf2(enc.encode(cu + ':' + canonP(pw)), salt).then(function (k) { return [h, [ub64(salt), ub64(nonce), ub64(nacl.secretbox(enc.encode(JSON.stringify(payload)), nonce, k))]]; }); }); },
     hash: function (u) { return sha('bm|' + canonU(u)); },
     canon: canonU,
@@ -270,6 +270,88 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
     return f;
   }
   function toast(t) { var d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:60;background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;font:600 15px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3)'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 3000); }
+  /* ---------- teachers add students for their own classes; the admin approves them ---------- */
+  var CLN = { as: 'AS Level', a2: 'A Level', ig1: 'IGCSE 1', ig2: 'IGCSE 2' };
+  function pendKey() { return 'bm.teacher.pending.' + USER; }
+  function pendRead() { try { return JSON.parse(ls.getItem(pendKey()) || '[]'); } catch (e) { return []; } }
+  function pendWrite(a) { try { ls.setItem(pendKey(), JSON.stringify(a)); } catch (e) {} }
+  function hashU(u) { return hex10(sha256js(enc.encode('bm|' + canonU(u)))); }
+  function cleanW(w) { return String(w || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  window.BMteach = {
+    ok: function () { return ROLE === 'teacher' && !!(PAY && PAY.k && PAY.k.student); },
+    classes: function () { return (CLASSES || []).filter(function (c) { return CLN[c]; }).map(function (c) { return [c, CLN[c]]; }); },
+    cname: function (c) { return CLN[c] || c; },
+    students: function () { return acctsFor() || []; },
+    pending: function () { var a = pendRead(), b = a.filter(function (r) { return !KEYS[r[4]]; }); if (b.length !== a.length) pendWrite(b); return b; },
+    live: function (u) { return !!KEYS[hashU(u)]; },
+    add: function (names, cls) {
+      if (!window.BMteach.ok()) return Promise.reject(new Error('nokey'));
+      if ((CLASSES || []).indexOf(cls) < 0) return Promise.reject(new Error('class'));
+      var P = pendRead(), t = {}; P.forEach(function (r) { t[canonU(r[0])] = 1; }); (acctsFor() || []).forEach(function (a) { t[canonU(a[0])] = 1; });
+      var made = [], i = 0;
+      function user(name) {
+        var w = String(name).trim().split(/\s+/).map(cleanW).filter(Boolean); if (!w.length) return null;
+        var base = w.length > 1 ? w[0] + '.' + w[w.length - 1][0] : w[0], u = base, n = 2;
+        while (t[canonU(u)] || KEYS[hashU(u)]) u = base + n++; t[canonU(u)] = 1; return u;
+      }
+      function next() {
+        if (i >= names.length) { pendWrite(P); return Promise.resolve(made); }
+        var nm = names[i++], u = user(nm); if (!u) return next();
+        var pw = window.BMacct.password(), pl = { r: 'student', u: u, k: { core: PAY.k.core, student: PAY.k.student }, n: nm };
+        return window.BMacct.slot(u, pw, pl).then(function (r) { var row = [u, pw, nm, cls, r[0], r[1], Date.now()]; P.push(row); made.push(row); return next(); });
+      }
+      return next();
+    },
+    remove: function (u) { pendWrite(pendRead().filter(function (r) { return r[0] !== u; })); },
+    exportFile: function () {
+      var P = window.BMteach.pending(), slots = {}; P.forEach(function (r) { slots[r[4]] = r[5]; });
+      return JSON.stringify({ bm: 'new-students', v: 1, from: DISPLAY, made: new Date().toISOString(), count: P.length, box: sealJSON({ students: P.map(function (r) { return [r[0], r[1], r[2], r[3]]; }), slots: slots }, b64(PAY.k.teacher)) });
+    }
+  };
+  window.BMimportTeacher = function (txt) {
+    if (ROLE !== 'admin') throw new Error('admin');
+    var o = JSON.parse(txt); if (!o || o.bm !== 'new-students') throw new Error('notfile');
+    var x = openJSON(o.box, b64(PAY.k.teacher)); if (!x) throw new Error('notfile');
+    var DK = 'bm.admin.draft', st = null; try { st = JSON.parse(ls.getItem(DK) || 'null'); } catch (e) {}
+    if (!st || !st.keys) st = window.BMacct.load();
+    st.dir = st.dir || { admin: { u: PAY.u }, teachers: [] }; st.roster = st.roster || [];
+    var added = [], skipped = [];
+    x.students.forEach(function (a) { var h = hashU(a[0]); if (st.keys[h] || !x.slots[h]) { skipped.push(a[0]); return; } st.keys[h] = x.slots[h]; st.roster.push(a); added.push(a[0]); });
+    try { ls.setItem(DK, JSON.stringify(st)); } catch (e) {}
+    return { from: o.from, added: added, skipped: skipped };
+  };
+  window.BMreload = function () { route(); };
+  function mkStudentsPage() {
+    var base = VFS['leaderboard.html']; if (!base) return null;
+    var a = base.indexOf('<main'), b = base.indexOf('<footer');
+    var main = '<main class="wrap"><a class="backlink" href="./index.html">‹ Home</a>' +
+      '<section class="hero" style="padding-bottom:0"><h1>➕ Add students</h1><p>Create logins for students in <b>your</b> classes. Usernames are made from their names automatically.</p></section>' +
+      '<style>.st-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}.st-card h2{margin:0 0 10px;font-size:20px}textarea,select{font:16px system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}textarea{width:100%;min-height:130px}table.acc{width:100%;border-collapse:collapse;font-size:15px}table.acc th,table.acc td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.mono{font-family:ui-monospace,Consolas,monospace}.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}.wait{background:#fef3c7;color:#92400e}.on{background:#dcfce7;color:#166534}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.slip{border:1.5px dashed #64748b;border-radius:12px;padding:12px;font-size:14px;line-height:1.6;background:#fff;color:#111}@media print{header,footer,.st-card,.backlink,.hero,#bmHelp{display:none!important}#print{display:block!important}}</style>' +
+      '<div id="body"></div><div id="print" hidden></div></main>';
+    var js = '<script>(function(){var T=parent.BMteach,$=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})};' +
+      'function draw(){var C=T.classes();if(!T.ok()){$("#body").innerHTML=\'<section class="st-card"><p>Your login cannot add students yet. Ask the admin to give you a new password, then sign in again.</p></section>\';return}' +
+      'if(!C.length){$("#body").innerHTML=\'<section class="st-card"><p>You have no class yet. Ask the admin to assign you a class in Accounts.</p></section>\';return}' +
+      'var P=T.pending(),S=T.students();' +
+      'var h=\'<section class="st-card"><h2>1. Type the names</h2><p class="note">One student per line, first name then surname. Example: <b>Elif Yilmaz</b> becomes <b class="mono">ELIF.Y</b></p><textarea id="nm" placeholder="Elif Yilmaz&#10;Semanur Kaya"></textarea><div class="row"><label>Class <select id="cl">\'+C.map(function(c){return \'<option value="\'+c[0]+\'">\'+esc(c[1])+\'</option>\'}).join("")+\'</select></label><button class="btn pri" id="add">Create logins</button></div><p id="msg" role="status"></p></section>\';' +
+      'h+=\'<section class="st-card"><h2>2. Send them to the admin</h2><p class="note">New logins start working after the admin adds them to the website. Download this file and send it to the admin (for example by WhatsApp or email).</p>\'+(P.length?\'<table class="acc"><tr><th>Name</th><th>Username</th><th>Password</th><th>Class</th><th>Status</th><th></th></tr>\'+P.map(function(r){return \'<tr><td><b>\'+esc(r[2])+\'</b></td><td class="mono">\'+esc(r[0])+\'</td><td class="mono">\'+esc(r[1])+\'</td><td>\'+esc(T.cname(r[3]))+\'</td><td><span class="pill wait">Waiting for admin</span></td><td><button class="btn" data-rm="\'+esc(r[0])+\'" style="padding:4px 10px;font-size:13px">Remove</button></td></tr>\'}).join("")+\'</table><div class="row"><button class="btn pri" id="dl">⬇️ Download file for the admin (\'+P.length+\')</button><button class="btn" id="slp">🖨️ Print login slips</button></div>\':\'<p>No new students waiting.</p>\')+\'</section>\';' +
+      'h+=\'<section class="st-card"><h2>Students already on the website</h2>\'+(S.length?\'<table class="acc"><tr><th>Name</th><th>Username</th><th>Password</th><th>Class</th></tr>\'+S.map(function(a){return \'<tr><td><b>\'+esc(a[2])+\'</b></td><td class="mono">\'+esc(a[0])+\'</td><td class="mono">\'+esc(a[1])+\'</td><td>\'+esc(T.cname(a[3]))+\' <span class="pill on">Working</span></td></tr>\'}).join("")+\'</table>\':\'<p>None yet.</p>\')+\'</section>\';' +
+      '$("#body").innerHTML=h;' +
+      '$("#add").onclick=function(){var n=$("#nm").value.split(/\\n/).map(function(x){return x.trim()}).filter(Boolean);if(!n.length){$("#nm").focus();return}this.disabled=true;$("#msg").textContent="Creating logins…";T.add(n,$("#cl").value).then(function(m){draw();$("#msg").innerHTML="✅ Created "+m.length+" login"+(m.length===1?"":"s")+". Now download the file for the admin."},function(){draw();$("#msg").textContent="Something went wrong. Please try again."})};' +
+      '[].forEach.call(document.querySelectorAll("[data-rm]"),function(b){b.onclick=function(){if(confirm("Remove "+b.dataset.rm+"?")){T.remove(b.dataset.rm);draw()}}});' +
+      'var d=$("#dl");if(d)d.onclick=function(){var t=T.exportFile(),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"application/json"}));a.download="new-students-"+(window.BM_USER||"teacher").replace(/[^A-Za-z0-9.]/g,"")+".json";document.body.appendChild(a);a.click();a.remove();alert("Saved. Send this file to the admin. The new logins work after the admin adds them.")};' +
+      'var s=$("#slp");if(s)s.onclick=function(){var pr=$("#print");pr.hidden=false;pr.innerHTML=\'<div class="slips">\'+T.pending().map(function(r){return \'<div class="slip">🌿 <b>Biology Masterclass</b><br>\'+esc(r[2])+" · "+esc(T.cname(r[3]))+"<br>Website: adebio3.github.io/biology-masterclass<br>Username: <b class=\\"mono\\">"+esc(r[0])+"</b><br>Password: <b class=\\"mono\\">"+esc(r[1])+"</b></div>"}).join("")+"</div>";setTimeout(function(){print();pr.hidden=true},200)}}' +
+      'document.addEventListener("DOMContentLoaded",draw)})();<\/script>';
+    var t = base.slice(0, a) + main + base.slice(b);
+    t = t.replace(/<title>[^<]*<\/title>/, '<title>Add students · Biology Masterclass</title>').replace(/data-page="[^"]*"/, 'data-page="mystudents"');
+    var k = t.lastIndexOf('<script>\n(function () {'); if (k > 0) { var e = t.indexOf('<\/script>', k); t = t.slice(0, k) + t.slice(e + 9); }
+    return t.replace('</body>', js + '</body>');
+  }
+  function extraScript(path) {
+    var j = '';
+    if (ROLE === 'teacher') j += 'document.addEventListener("DOMContentLoaded",function(){var t=document.querySelector(".ttiles");if(t&&!t.querySelector(".addst"))t.insertAdjacentHTML("afterbegin",\'<a class="addst" href="./my-students.html" style="background:rgba(251,191,36,.22);border-color:#fbbf24"><b>➕ Add students</b><span>Create logins for your own classes</span></a>\')});';
+    if (ROLE === 'admin' && path === 'admin.html') j += 'document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector("main");if(!m||document.getElementById("impT"))return;var s=document.createElement("section");s.className="card";s.id="impT";s.style.cssText="border:2px solid #a78bfa;border-radius:18px;padding:18px;margin:18px 0;background:var(--card)";s.innerHTML=\'<h2 style="margin-top:0">📥 Students added by teachers</h2><p class="note">When a teacher sends you a <b>new-students</b> file, open it here. Their students are added to the list below. Then press <b>Download sign-in file</b> and upload keys.js as usual.</p><label class="btn pri" for="impF" style="display:inline-flex">Open a teacher\\\'s file</label><input type="file" id="impF" accept=".json,application/json" multiple hidden><p id="impM" role="status"></p>\';var b=document.getElementById("banner");(b&&b.nextSibling?b.parentNode.insertBefore(s,b.nextSibling):m.insertBefore(s,m.firstChild.nextSibling));document.getElementById("impF").onchange=function(){var fs=[].slice.call(this.files),out=[],i=0;var nx=function(){if(i>=fs.length){try{sessionStorage.setItem("bm.impmsg",out.join("<br>"))}catch(e){}parent.BMreload();return}var f=fs[i++];f.text().then(function(t){try{var r=parent.BMimportTeacher(t);out.push("✅ "+r.added.length+" student"+(r.added.length===1?"":"s")+" added from "+(r.from||"a teacher")+(r.skipped.length?" ("+r.skipped.length+" were already there)":""))}catch(e){out.push("⚠️ "+f.name+" is not a teacher\\\'s new-students file.")}nx()})};nx()};try{var q=sessionStorage.getItem("bm.impmsg");if(q){document.getElementById("impM").innerHTML=q+"<br>Now press <b>Download sign-in file</b> and upload keys.js.";sessionStorage.removeItem("bm.impmsg")}}catch(e){}});';
+    return j ? '<script>' + j + '<\/script>' : '';
+  }
   function esc(s) { return String(s).replace(/<\/script/gi, '<\\/script'); }
   function render(path, search, hash) {
     if (!allowed(path, search)) { path = 'index.html'; search = ''; hash = ''; toast('That page is not part of your class.'); }
@@ -285,7 +367,7 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
       (hash ? 'document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){var el=document.getElementById(' + JSON.stringify(hash.slice(1)) + ');if(el)el.scrollIntoView()},400)});' : '') + 'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(!h)return;if(h.charAt(0)==="#"){e.preventDefault();window.__H.hash=h;var el=h.length>1&&document.getElementById(h.slice(1));if(el&&el.scrollIntoView)el.scrollIntoView();return}if(/^(https?:|mailto:|tel:|blob:|data:)/i.test(h)){a.target="_blank";a.rel="noopener";return}e.preventDefault();parent.BMnav(h,' + JSON.stringify(path) + ')},true);<\/script>';
     var m = html.match(/<meta charset=[^>]*>/i);
     html = m ? html.replace(m[0], m[0] + boot) : boot + html;
-    html = html.replace(/<\/head>/i, function () { return roleStyle() + '</head>'; });
+    html = html.replace(/<\/head>/i, function () { return roleStyle() + extraScript(path) + '</head>'; });
     frame.srcdoc = html;
     document.title = (path.indexOf('interactives/') === 0 ? path.split('/').pop().replace('_Interactive.html', '').replace(/_/g, ' ') + ' · ' : '') + 'Biology Masterclass · ' + (ROLE === 'admin' ? 'Admin' : MODE === 'teacher' ? 'Teacher' : 'Student');
   }
