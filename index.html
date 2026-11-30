@@ -94,7 +94,7 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
   }
   function begin(p, remember) {
     if (p.n) { try { if (!localStorage.getItem('bm.name.' + p.u)) localStorage.setItem('bm.name.' + p.u, p.n); } catch (e) {} }
-    PAY = p; ROLE = p.r; MODE = p.r === 'student' ? 'student' : 'teacher'; CLASSES = p.r === 'teacher' ? (p.c || []) : null; USER = canonU(p.u); DISPLAY = p.u;
+    PAY = p; setAccess(p); ROLE = p.r; MODE = p.r === 'student' ? 'student' : 'teacher'; CLASSES = p.r === 'teacher' ? (p.c || []) : null; USER = canonU(p.u); DISPLAY = p.u;
     return loadAll(p).then(function (V) {
       VFS = V; var t = JSON.stringify(p);
       try { ss.setItem(LSK, t); if (remember) ls.setItem(LSK, t); } catch (e) {}
@@ -172,7 +172,7 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
     hash: function (u) { return sha('bm|' + canonU(u)); },
     canon: canonU,
     password: function () { var A = 'abcdefghjkmnpqrstuvwxyz23456789', r = rnd(8), s = ''; for (var i = 0; i < 8; i++) { s += A[r[i] % A.length]; if (i === 3) s += '-'; } return s; },
-    keysFile: function (keys, dir, roster) { var o = { v: 2, k: keys, dir: sealJSON(dir, b64(PAY.k.admin)), roster: sealJSON(roster, b64(PAY.k.teacher)) }; return '/* Biology Masterclass sign-in file. It is encrypted and contains no readable passwords. */\nwindow.BM_KEYS=' + JSON.stringify(o) + ';\n'; }
+    keysFile: function (keys, dir, roster) { var sc = {}; (roster || []).forEach(function (a) { sc[hex10(sha256js(enc.encode('bm|' + canonU(a[0]))))] = a[3]; }); var o = { v: 2, k: keys, dir: sealJSON(dir, b64(PAY.k.admin)), roster: sealJSON(roster, b64(PAY.k.teacher)), sc: sealJSON(sc, b64(PAY.k.student)) }; return '/* Biology Masterclass sign-in file. It is encrypted and contains no readable passwords. */\nwindow.BM_KEYS=' + JSON.stringify(o) + ';\n'; }
   };
   /* ---------- tiny offline site: pages are loaded from the unlocked bundle ---------- */
   function resolve(base, href) { var u = new URL(href, 'https://b.local/' + base); var p = decodeURIComponent(u.pathname.slice(1)); if (!p || /\/$/.test(p)) p += 'index.html'; return { path: p, search: u.search, hash: u.hash }; }
@@ -183,7 +183,7 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
   }
   window.BMnav = function (href, base) {
     var r = resolve(base || cur, href);
-    if (/\.(pdf)$/.test(r.path)) { openBinary(r.path); return; }
+    if (/\.(pdf)$/.test(r.path)) { if (!allowed(r.path, r.search)) { toast('That file is not part of your class.'); return; } openBinary(r.path); return; }
     location.hash = '#/' + r.path + r.search + r.hash;
   };
   function route() {
@@ -211,16 +211,76 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
     }
     return '<style id="bmrole">' + css + '</style><script>' + js + '<\/script>';
   }
+  /* ---------- class-based access: each user only sees the content of their own classes ---------- */
+  var IMAP = {"Cell_Structure_Interactive.html":1,"Biological_Molecules_Interactive.html":2,"Enzymes_Interactive.html":3,"Cell_Membranes_Interactive.html":4,"Mitotic_Cell_Cycle_Interactive.html":5,"Nucleic_Acids_Interactive.html":6,"Transport_in_Plants_Interactive.html":7,"Transport_in_Mammals_Interactive.html":8,"Gas_Exchange_Interactive.html":9,"Infectious_Diseases_Interactive.html":10,"Immunity_Interactive.html":11,"Energy_Respiration_Interactive.html":12,"Photosynthesis_Interactive.html":13,"Homeostasis_Interactive.html":14,"Control_Coordination_Interactive.html":15,"Inheritance_Interactive.html":16,"Selection_Evolution_Interactive.html":17,"Biodiversity_Conservation_Interactive.html":18,"Genetic_Technology_Interactive.html":19,"IG01_Classification_Interactive.html":101,"IG02_Organisation_Interactive.html":102,"IG03_Movement_Interactive.html":103,"IG04_Molecules_Interactive.html":104,"IG05_Enzymes_Interactive.html":105,"IG06_Plant_Nutrition_Interactive.html":106,"IG07_Human_Nutrition_Interactive.html":107,"IG08_Transport_Plants_Interactive.html":108,"IG09_Transport_Animals_Interactive.html":109,"IG10_Diseases_Immunity_Interactive.html":110,"IG11_Gas_Exchange_Interactive.html":111,"IG12_Respiration_Interactive.html":112,"IG13_Excretion_Interactive.html":113,"IG14_Coordination_Interactive.html":114,"IG15_Drugs_Interactive.html":115,"IG16_Reproduction_Interactive.html":116,"IG17_Inheritance_Interactive.html":117,"IG18_Variation_Selection_Interactive.html":118,"IG19_Ecology_Interactive.html":119,"IG20_Human_Influences_Interactive.html":120,"IG21_Biotechnology_Interactive.html":121}, ALLOW = null, ALLOWF = null;
+  function topicsFor(cls) {
+    var T = {}, any = false, add = function (a, b) { for (var i = a; i <= b; i++) T[i] = 1; any = true; };
+    (cls || []).forEach(function (c) { if (c === 'as') add(1, 11); else if (c === 'a2') add(12, 19); else if (c === 'ig1' || c === 'ig2') add(101, 121); });
+    return any ? T : null;
+  }
+  function studentClass(p) {
+    try { var sc = openJSON(window.BM_KEYS.sc, b64(p.k.student)); if (!sc) return null; var h = hex10(sha256js(enc.encode('bm|' + canonU(p.u)))); return sc[h] ? [sc[h]] : null; } catch (e) { return null; }
+  }
+  function setAccess(p) {
+    var cls = p.r === 'teacher' ? (p.c || []) : p.r === 'student' ? studentClass(p) : null;
+    ALLOW = p.r === 'admin' ? null : topicsFor(cls);
+    ALLOWF = ALLOW ? { AS: !!ALLOW[1], A2: !!ALLOW[12], IG: !!ALLOW[101] } : null;
+  }
+  function allowed(path, search) {
+    if (!ALLOW) return true;
+    var q = new URLSearchParams(search || ''), m, n;
+    if (/^as-a-level\//.test(path)) {
+      if (!ALLOWF.AS && !ALLOWF.A2) return false;
+      if (/chapter\.html$/.test(path)) { n = +(q.get('c') || 1); return !!ALLOW[n]; }
+      if ((m = path.match(/(?:practice|coursebook)\/chapter-(\d+)/))) return !!ALLOW[+m[1]];
+      return true;
+    }
+    if (/^igcse\//.test(path)) {
+      if (!ALLOWF.IG) return false;
+      if (/chapter\.html$/.test(path)) { n = +(q.get('c') || 1); return !!ALLOW[100 + n]; }
+      if ((m = path.match(/(?:practice|coursebook)\/topic-(\d+)/))) return !!ALLOW[100 + +m[1]];
+      return true;
+    }
+    if ((m = path.match(/^interactives\/([^\/?#]+)$/)) && IMAP[m[1]]) return !!ALLOW[IMAP[m[1]]];
+    return true;
+  }
+  window.BMallowed = function (href, base) { try { var r = resolve(base, href); return allowed(r.path, r.search); } catch (e) { return true; } };
+  function accessScript() {
+    if (!ALLOW) return '';
+    var f = 'var T=' + JSON.stringify(ALLOW) + ',F=' + JSON.stringify(ALLOWF) + ';' +
+      'window.__BMF=function(){var S=window.SITE;if(S&&S.courses){if(S.courses.alevel)S.courses.alevel.chapters=S.courses.alevel.chapters.filter(function(c){return T[c.n]});if(S.courses.igcse)S.courses.igcse.chapters=S.courses.igcse.chapters.filter(function(c){return T[100+c.n]})}' +
+      'var B=window.BM_BANK;if(B){["mcq","sq"].forEach(function(k){if(B[k])B[k]=B[k].filter(function(x){return T[x[0]]})})}' +
+      '[window.STUDY,window.BM_CONTENTS].forEach(function(o){if(o)Object.keys(o).forEach(function(k){if(/^\\d+$/.test(k)&&!T[+k])delete o[k]})})};' +
+      'function hide(el){if(el&&el.style.display!=="none"){el.style.display="none";el.setAttribute("data-bm-hidden","1")}}' +
+      'function sweep(){var P=window.__VPATH;[].forEach.call(document.querySelectorAll("a[href]"),function(a){var h=a.getAttribute("href");if(!h||h.charAt(0)==="#"||/^(https?:|mailto:|tel:|blob:|data:)/i.test(h))return;if(!parent.BMallowed(h,P))hide(a.closest("li")&&a.closest("li").children.length===1?a.closest("li"):a)});' +
+      'if(!F.IG){[].forEach.call(document.querySelectorAll("[data-co=ig],#igc,.paper[data-p^=I]"),hide)}' +
+      'if(!F.AS&&!F.A2){[].forEach.call(document.querySelectorAll("[data-co=al],.paper[data-p^=P]"),hide)}' +
+      'if(!F.AS){[].forEach.call(document.querySelectorAll("#as,.paper[data-p=P1],.paper[data-p=P2]"),hide)}' +
+      'if(!F.A2){[].forEach.call(document.querySelectorAll("#al,.paper[data-p=P4]"),hide)}' +
+      'if(!(F.AS&&F.A2)){hide(document.getElementById("all"))}' +
+      '[].forEach.call(document.querySelectorAll("input[type=checkbox][value]"),function(i){var v=i.value;if(/^\\d{1,3}$/.test(v)&&+v>=1&&+v<=121&&!T[+v])hide(i.closest("label")||i)});' +
+      'var ex=document.getElementById("exam");if(ex&&ex.options){var ok={AS:F.AS,A2:F.A2,ALL:F.AS&&F.A2,IG:F.IG};[].forEach.call(ex.options,function(o){if(o.value in ok&&!ok[o.value]){o.hidden=true;o.disabled=true}});if(ex.selectedOptions[0]&&ex.selectedOptions[0].disabled){var g=[].filter.call(ex.options,function(o){return !o.disabled})[0];if(g){ex.value=g.value;ex.dispatchEvent(new Event("change",{bubbles:true}))}}}}' +
+      'var fixed=0;function fix(){if(fixed++>3)return;var c=function(s){var e=document.querySelector(s);if(e&&e.style.display!=="none"){e.click();return true}};' +
+      'if(F.IG&&!F.AS&&!F.A2){var b=document.querySelector("[data-co=ig]");if(b&&b.getAttribute("aria-pressed")!=="true"&&b.getAttribute("aria-current")!=="page")b.click()}' +
+      'var p=document.querySelector(".paper[aria-pressed=true]");if(p&&p.style.display==="none"){var q=[].filter.call(document.querySelectorAll(".paper"),function(x){return x.style.display!=="none"})[0];if(q)q.click()}' +
+      'var bad=[].some.call(document.querySelectorAll("input[type=checkbox][value]:checked"),function(i){return i.closest("[data-bm-hidden]")||i.getAttribute("data-bm-hidden")});' +
+      'if(bad){c(F.AS&&F.A2?"#all":F.AS?"#as":F.A2?"#al":"#igc")}}' +
+      'var tm;function run(){clearTimeout(tm);tm=setTimeout(function(){sweep();fix();sweep()},30)}' +
+      'document.addEventListener("DOMContentLoaded",function(){sweep();fix();sweep();try{new MutationObserver(run).observe(document.body,{childList:true,subtree:true})}catch(e){}});';
+    return f;
+  }
+  function toast(t) { var d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:60;background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;font:600 15px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3)'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 3000); }
   function esc(s) { return String(s).replace(/<\/script/gi, '<\\/script'); }
   function render(path, search, hash) {
+    if (!allowed(path, search)) { path = 'index.html'; search = ''; hash = ''; toast('That page is not part of your class.'); }
     var html = file(path);
     if (html == null) { path = 'index.html'; html = file(path); search = ''; hash = ''; }
     cur = path;
     html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, function (m, h) { var c = file(resolve(path, h).path); return c != null ? '<style>' + c + '</style>' : ''; });
     html = html.replace(/<link rel="(manifest|apple-touch-icon|icon)"[^>]*>/g, '');
-    html = html.replace(/<script src="([^"]+)"><\/script>/g, function (m, h) { var c = file(resolve(path, h).path); return c != null ? '<script>' + esc(c) + '<\/script>' : ''; });
+    html = html.replace(/<script src="([^"]+)"><\/script>/g, function (m, h) { var c = file(resolve(path, h).path); return c != null ? '<script>' + esc(c) + '\n;try{window.__BMF&&__BMF()}catch(e){}<\/script>' : ''; });
     html = html.replace(/(<img[^>]*?src=")([^":]+\.svg)"/g, function (m, a, h) { var c = file(resolve(path, h).path); return c != null ? a + 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(c))) + '"' : m; });
-    var boot = '<script>(function(){try{window.localStorage.getItem("x");window.sessionStorage.getItem("x")}catch(e){try{Object.defineProperty(window,"localStorage",{value:parent.BMmem.ls,configurable:true});Object.defineProperty(window,"sessionStorage",{value:parent.BMmem.ss,configurable:true})}catch(x){}}})();window.onerror=function(m,s,l){try{parent.BMerr&&parent.BMerr(m+" (line "+l+")")}catch(e){}};window.BM_MODE=' + JSON.stringify(MODE) + ';window.BM_ROLE=' + JSON.stringify(ROLE) + ';window.BM_CLASSES=' + JSON.stringify(CLASSES) + ';window.BM_ACCOUNTS=' + JSON.stringify(MODE === 'teacher' ? acctsFor() : null) + ';window.BM_WEB=1;window.BM_USER=' + JSON.stringify(DISPLAY) + ';window.BM_NAME=' + JSON.stringify(NAME || DISPLAY) + ';window.__VQ=' + JSON.stringify(search || '') + ';window.__VPATH=' + JSON.stringify(path) +
+    var boot = '<script>(function(){try{window.localStorage.getItem("x");window.sessionStorage.getItem("x")}catch(e){try{Object.defineProperty(window,"localStorage",{value:parent.BMmem.ls,configurable:true});Object.defineProperty(window,"sessionStorage",{value:parent.BMmem.ss,configurable:true})}catch(x){}}})();window.onerror=function(m,s,l){try{parent.BMerr&&parent.BMerr(m+" (line "+l+")")}catch(e){}};window.BM_MODE=' + JSON.stringify(MODE) + ';window.BM_ROLE=' + JSON.stringify(ROLE) + ';window.BM_CLASSES=' + JSON.stringify(CLASSES) + ';window.BM_ACCOUNTS=' + JSON.stringify(MODE === 'teacher' ? acctsFor() : null) + ';window.BM_WEB=1;' + accessScript() + 'window.BM_USER=' + JSON.stringify(DISPLAY) + ';window.BM_NAME=' + JSON.stringify(NAME || DISPLAY) + ';window.__VQ=' + JSON.stringify(search || '') + ';window.__VPATH=' + JSON.stringify(path) +
       ';window.BMgo=function(h){parent.BMnav(h,' + JSON.stringify(path) + ')};window.__H={_h:' + JSON.stringify(hash || '') + ',get hash(){return this._h},set hash(v){v=String(v||"");if(v&&v.charAt(0)!=="#")v="#"+v;if(v===this._h)return;this._h=v;try{window.dispatchEvent(new HashChangeEvent("hashchange"))}catch(e){var ev=document.createEvent("Event");ev.initEvent("hashchange",false,false);window.dispatchEvent(ev)}}};' +
       (hash ? 'document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){var el=document.getElementById(' + JSON.stringify(hash.slice(1)) + ');if(el)el.scrollIntoView()},400)});' : '') + 'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(!h)return;if(h.charAt(0)==="#"){e.preventDefault();window.__H.hash=h;var el=h.length>1&&document.getElementById(h.slice(1));if(el&&el.scrollIntoView)el.scrollIntoView();return}if(/^(https?:|mailto:|tel:|blob:|data:)/i.test(h)){a.target="_blank";a.rel="noopener";return}e.preventDefault();parent.BMnav(h,' + JSON.stringify(path) + ')},true);<\/script>';
     var m = html.match(/<meta charset=[^>]*>/i);
