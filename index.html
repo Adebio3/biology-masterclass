@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Biology Masterclass</title>
-<meta name="robots" content="noindex"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0f172a" id="tcol"><link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="robots" content="noindex"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#0f172a" id="tcol"><link rel="apple-touch-icon" href="./icons/icon-192.png"><link rel="icon" href="./icons/icon-192.png"><script>window.BM_LOGO="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTBiOTgxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGU3NDkwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI2cpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzMCI+CjxwYXRoIGQ9Ik0xNzYgOTYgQyAxNzYgMTc2LCAzMzYgMTc2LCAzMzYgMjU2IFMgMTc2IDMzNiwgMTc2IDQxNiIgc3Ryb2tlPSIjZmZmIi8+CjxwYXRoIGQ9Ik0zMzYgOTYgQyAzMzYgMTc2LCAxNzYgMTc2LCAxNzYgMjU2IFMgMzM2IDMzNiwgMzM2IDQxNiIgc3Ryb2tlPSIjYTdmM2QwIi8+CjwvZz4KPGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iLjg1IiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8bGluZSB4MT0iMTk2IiB5MT0iMTI0IiB4Mj0iMzE2IiB5Mj0iMTI0Ii8+PGxpbmUgeDE9IjIyNiIgeTE9IjE3NiIgeDI9IjI4NiIgeTI9IjE3NiIvPgo8bGluZSB4MT0iMjI2IiB5MT0iMzM2IiB4Mj0iMjg2IiB5Mj0iMzM2Ii8+PGxpbmUgeDE9IjE5NiIgeTE9IjM4OCIgeDI9IjMxNiIgeTI9IjM4OCIvPgo8L2c+CjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjAiIGZpbGw9IiNmZGU2OGEiLz4KPC9zdmc+Cg==";</script>
 <style>*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #app{position:fixed;inset:0;border:0;width:100%;height:100%;display:none;background:#fff}
 #gate{--ac:#0f172a;--acbg:#e2e8f0;--acink:#0f172a;--bg:linear-gradient(160deg,#f1f5f9,#e0f2fe 55%,#fff);--ink:#0f172a;--muted:#475569;--card:#fff;--line:#cbd5e1;--field:#f8fafc;min-height:100%;display:grid;place-items:center;padding:24px;background:var(--bg);transition:background .3s}
@@ -27,10 +27,17 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
 .rc.s{--c1:#15803d;--c2:#bbf7d0;--c3:#f0fdf4;--c4:#14532d}.rc.t{--c1:#1d4ed8;--c2:#bfdbfe;--c3:#eff6ff;--c4:#1e3a8a}.rc.a{--c1:#7c3aed;--c2:#ddd6fe;--c3:#f5f3ff;--c4:#4c1d95}
 .back{display:inline-flex;align-items:center;gap:6px;width:auto;margin:0 0 14px;padding:6px 12px;font-size:14px;font-weight:600;background:var(--acbg);color:var(--acink);border-radius:999px}
 #nameBox .back{display:none}
+.logo i.lg{background:none;overflow:hidden}.logo i.lg img{width:100%;height:100%;display:block}
+.pw{display:block;margin-top:4px;font-size:12px;color:var(--muted);letter-spacing:.02em}.logo .pw b{display:inline;font-size:inherit;color:var(--ink)}
+#bmView{position:fixed;left:16px;bottom:16px;z-index:45;display:none;flex-direction:column-reverse;align-items:flex-start;gap:6px;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body.bm-in #bmView{display:flex}#bmView button{width:auto;margin:0;padding:10px 14px;border:0;border-radius:999px;cursor:pointer;font:inherit;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+#bmView .cur{background:#7c3aed;color:#fff}#bmView[data-v=teacher] .cur{background:#1d4ed8}#bmView[data-v=student] .cur{background:#15803d}
+#bmView .opts{display:none;flex-direction:column;gap:6px}#bmView.open .opts{display:flex}#bmView .opts button{background:#fff;color:#0f172a;text-align:left}#bmView .opts button[aria-current]{outline:3px solid #a78bfa}
+#bmView button:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}@media (max-width:480px){#bmView{left:12px;bottom:12px;font-size:13px}#bmView button{padding:9px 12px}}@media print{#bmView{display:none!important}}
 </style></head><body>
 <noscript><div style="margin:20px;padding:16px;border:2px solid #f97316;border-radius:14px;background:#fff7ed;color:#7c2d12;font:16px/1.5 system-ui,sans-serif"><b>This viewer cannot open Biology Masterclass.</b><br>On a phone: tap ⋮ (top right) → <b>Open with</b> → <b>Chrome</b>. On an iPhone, ask your teacher for the app link and open it in Safari.</div></noscript><div id="gate" data-role="">
 <div class="card" id="chooser">
-  <div class="logo"><i>B</i><div><b>Biology Masterclass</b><span class="badge">SIGN IN</span></div></div>
+  <div class="logo"><i class="lg"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTBiOTgxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGU3NDkwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI2cpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzMCI+CjxwYXRoIGQ9Ik0xNzYgOTYgQyAxNzYgMTc2LCAzMzYgMTc2LCAzMzYgMjU2IFMgMTc2IDMzNiwgMTc2IDQxNiIgc3Ryb2tlPSIjZmZmIi8+CjxwYXRoIGQ9Ik0zMzYgOTYgQyAzMzYgMTc2LCAxNzYgMTc2LCAxNzYgMjU2IFMgMzM2IDMzNiwgMzM2IDQxNiIgc3Ryb2tlPSIjYTdmM2QwIi8+CjwvZz4KPGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iLjg1IiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8bGluZSB4MT0iMTk2IiB5MT0iMTI0IiB4Mj0iMzE2IiB5Mj0iMTI0Ii8+PGxpbmUgeDE9IjIyNiIgeTE9IjE3NiIgeDI9IjI4NiIgeTI9IjE3NiIvPgo8bGluZSB4MT0iMjI2IiB5MT0iMzM2IiB4Mj0iMjg2IiB5Mj0iMzM2Ii8+PGxpbmUgeDE9IjE5NiIgeTE9IjM4OCIgeDI9IjMxNiIgeTI9IjM4OCIvPgo8L2c+CjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjAiIGZpbGw9IiNmZGU2OGEiLz4KPC9zdmc+Cg==" alt=""></i><div><b>Biology Masterclass</b><span class="badge">SIGN IN</span><small class="pw">Powered by <b>Habib</b></small></div></div>
   <h1>Who is signing in?</h1><p>Choose your sign-in. Your school gave you a username and password for one of these.</p>
   <div class="roles">
     <button type="button" class="rc s" data-as="student"><span class="ic">🎓</span><span><b>Student</b><small>Lessons, practice, mock exams and your progress</small></span><span class="go">›</span></button>
@@ -41,7 +48,7 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
 </div>
 <div class="card" id="loginCard" hidden>
   <button type="button" class="back" id="back">← Choose a different sign-in</button>
-  <div class="logo"><i id="lgIc">B</i><div><b>Biology Masterclass</b><span class="badge" id="badge">SIGN IN</span></div></div>
+  <div class="logo"><i id="lgIc" class="lg"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTBiOTgxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGU3NDkwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI2cpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzMCI+CjxwYXRoIGQ9Ik0xNzYgOTYgQyAxNzYgMTc2LCAzMzYgMTc2LCAzMzYgMjU2IFMgMTc2IDMzNiwgMTc2IDQxNiIgc3Ryb2tlPSIjZmZmIi8+CjxwYXRoIGQ9Ik0zMzYgOTYgQyAzMzYgMTc2LCAxNzYgMTc2LCAxNzYgMjU2IFMgMzM2IDMzNiwgMzM2IDQxNiIgc3Ryb2tlPSIjYTdmM2QwIi8+CjwvZz4KPGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iLjg1IiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8bGluZSB4MT0iMTk2IiB5MT0iMTI0IiB4Mj0iMzE2IiB5Mj0iMTI0Ii8+PGxpbmUgeDE9IjIyNiIgeTE9IjE3NiIgeDI9IjI4NiIgeTI9IjE3NiIvPgo8bGluZSB4MT0iMjI2IiB5MT0iMzM2IiB4Mj0iMjg2IiB5Mj0iMzM2Ii8+PGxpbmUgeDE9IjE5NiIgeTE9IjM4OCIgeDI9IjMxNiIgeTI9IjM4OCIvPgo8L2c+CjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjAiIGZpbGw9IiNmZGU2OGEiLz4KPC9zdmc+Cg==" alt=""></i><div><b>Biology Masterclass</b><span class="badge" id="badge">SIGN IN</span><small class="pw">Powered by <b>Habib</b></small></div></div>
   <div id="loginBox"><h1 id="hd">Sign in</h1><p id="sub">Sign in with the username and password from your school.</p>
   <form id="f" autocomplete="on"><label for="u">Username</label><input id="u" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="e.g. ELIF.Y" required>
   <label for="p">Password</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
@@ -79,7 +86,7 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
     var out = new Uint8Array(32); for (i = 0; i < 8; i++) { out[4 * i] = H[i] >>> 24; out[4 * i + 1] = (H[i] >>> 16) & 255; out[4 * i + 2] = (H[i] >>> 8) & 255; out[4 * i + 3] = H[i] & 255; } return out;
   }
   var canonU = function (s) { return String(s).toUpperCase().replace(/[^A-Z0-9]/g, ''); }, canonP = function (s) { return String(s).toLowerCase().replace(/[^a-z0-9]/g, ''); };
-  var VFS = null, USER = '', DISPLAY = '', NAME = '', frame = $('app'), cur = '';
+  var REAL = '', VCACHE = {}, VFS = null, USER = '', DISPLAY = '', NAME = '', frame = $('app'), cur = '';
   function memStore() { var d = {}; return { getItem: function (k) { return Object.prototype.hasOwnProperty.call(d, k) ? d[k] : null; }, setItem: function (k, v) { d[k] = String(v); }, removeItem: function (k) { delete d[k]; }, clear: function () { d = {}; }, key: function (i) { return Object.keys(d)[i] || null; }, get length() { return Object.keys(d).length; } }; }
   function safeStore(name) { try { var s = window[name], t = '__bm_t'; s.setItem(t, '1'); s.removeItem(t); return s; } catch (e) { var m = memStore(); window.BM_NOSTORE = true; try { Object.defineProperty(window, name, { value: m, configurable: true }); } catch (x) {} return m; } }
   window.BMmem = { ls: safeStore('localStorage'), ss: safeStore('sessionStorage') };
@@ -94,9 +101,9 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
   }
   function begin(p, remember) {
     if (p.n) { try { if (!localStorage.getItem('bm.name.' + p.u)) localStorage.setItem('bm.name.' + p.u, p.n); } catch (e) {} }
-    PAY = p; setAccess(p); ROLE = p.r; MODE = p.r === 'student' ? 'student' : 'teacher'; CLASSES = p.r === 'teacher' ? (p.c || []) : null; USER = canonU(p.u); DISPLAY = p.u;
+    PAY = p; REAL = p.r; VCACHE = {}; setAccess(p); ROLE = p.r; MODE = p.r === 'student' ? 'student' : 'teacher'; CLASSES = p.r === 'teacher' ? (p.c || []) : null; USER = canonU(p.u); DISPLAY = p.u;
     return loadAll(p).then(function (V) {
-      VFS = V; if (p.r === 'teacher') { try { var mp = mkStudentsPage(); if (mp) VFS['my-students.html'] = mp; } catch (e) {} } var t = JSON.stringify(p);
+      VFS = V; if (p.r === 'admin') VCACHE.admin = V; if (p.r === 'teacher') { try { var mp = mkStudentsPage(); if (mp) VFS['my-students.html'] = mp; } catch (e) {} } var t = JSON.stringify(p);
       try { ss.setItem(LSK, t); if (remember) ls.setItem(LSK, t); } catch (e) {}
       signedIn();
     });
@@ -111,7 +118,7 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
     h.innerHTML = '<b>The page did not open properly.</b><br>' + msg + '<br><button onclick="location.reload()" style="margin-top:8px;padding:8px 14px;border-radius:10px;border:0;background:#15803d;color:#fff;font-weight:700;width:auto">Reload</button>';
   }
   window.BMerr = function (m) { helpBox('Error: ' + String(m).slice(0, 200) + '<br>Please send a screenshot of this message to your teacher.'); };
-  function start() { theme(ROLE); $('gate').style.display = 'none'; frame.style.display = 'block'; route(); }
+  function start() { theme(ROLE); $('gate').style.display = 'none'; frame.style.display = 'block'; document.body.classList.add('bm-in'); viewBar(); route(); }
   $('nmGo').onclick = function () { var v = $('nm').value.trim(); if (!v) { $('nm').focus(); return; } window.BMsetName(v); start(); };
   window.BMsetName = function (v) { NAME = v; try { localStorage.setItem('bm.name.' + DISPLAY, v); } catch (e) {} };
   window.BMlogout = function () { try { ss.removeItem(LSK); ls.removeItem(LSK); } catch (e) {} location.hash = ''; location.reload(); };
@@ -124,7 +131,7 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
   function theme(r) { $('gate').setAttribute('data-role', r || ''); var m = $('tcol'); if (m) m.setAttribute('content', r ? ROLEINFO[r].col : '#0f172a'); }
   function pick(r, keepUser) {
     if (!ROLEINFO[r]) r = 'student'; AS = r; var I = ROLEINFO[r]; theme(r);
-    $('badge').textContent = I.t.toUpperCase() + ' SIGN IN'; $('hd').textContent = I.t + ' sign-in'; $('sub').textContent = I.sub; $('u').placeholder = I.ph; $('lgIc').textContent = I.ic;
+    $('badge').textContent = I.t.toUpperCase() + ' SIGN IN'; $('hd').textContent = I.t + ' sign-in'; $('sub').textContent = I.sub; $('u').placeholder = I.ph;
     $('chooser').hidden = true; $('loginCard').hidden = false; $('err').textContent = ''; if (!keepUser) $('p').value = '';
     try { ls.setItem('bm.web.as', r); } catch (e) {}
     try { $('u').focus(); } catch (e) {}
@@ -352,6 +359,51 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
     if (ROLE === 'admin' && path === 'admin.html') j += 'document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector("main");if(!m||document.getElementById("impT"))return;var s=document.createElement("section");s.className="card";s.id="impT";s.style.cssText="border:2px solid #a78bfa;border-radius:18px;padding:18px;margin:18px 0;background:var(--card)";s.innerHTML=\'<h2 style="margin-top:0">📥 Students added by teachers</h2><p class="note">When a teacher sends you a <b>new-students</b> file, open it here. Their students are added to the list below. Then press <b>Download sign-in file</b> and upload keys.js as usual.</p><label class="btn pri" for="impF" style="display:inline-flex">Open a teacher\\\'s file</label><input type="file" id="impF" accept=".json,application/json" multiple hidden><p id="impM" role="status"></p>\';var b=document.getElementById("banner");(b&&b.nextSibling?b.parentNode.insertBefore(s,b.nextSibling):m.insertBefore(s,m.firstChild.nextSibling));document.getElementById("impF").onchange=function(){var fs=[].slice.call(this.files),out=[],i=0;var nx=function(){if(i>=fs.length){try{sessionStorage.setItem("bm.impmsg",out.join("<br>"))}catch(e){}parent.BMreload();return}var f=fs[i++];f.text().then(function(t){try{var r=parent.BMimportTeacher(t);out.push("✅ "+r.added.length+" student"+(r.added.length===1?"":"s")+" added from "+(r.from||"a teacher")+(r.skipped.length?" ("+r.skipped.length+" were already there)":""))}catch(e){out.push("⚠️ "+f.name+" is not a teacher\\\'s new-students file.")}nx()})};nx()};try{var q=sessionStorage.getItem("bm.impmsg");if(q){document.getElementById("impM").innerHTML=q+"<br>Now press <b>Download sign-in file</b> and upload keys.js.";sessionStorage.removeItem("bm.impmsg")}}catch(e){}});';
     return j ? '<script>' + j + '<\/script>' : '';
   }
+
+  /* ---------- admin only: look at the website as a teacher or a student ---------- */
+  var VNAME = { admin: ['🛡️', 'Admin'], teacher: ['🧑‍🏫', 'Teacher'], student: ['🎓', 'Student'] };
+  function viewBar() {
+    var b = $('bmView');
+    if (REAL !== 'admin') { if (b) b.remove(); return; }
+    if (!b) {
+      b = document.createElement('div'); b.id = 'bmView'; b.setAttribute('role', 'group'); b.setAttribute('aria-label', 'View the website as'); document.body.appendChild(b);
+      b.addEventListener('click', function (e) {
+        var x = e.target.closest('button[data-v]'); if (!x) return; var v = x.getAttribute('data-v');
+        if (v === 'x') { b.classList.toggle('open'); x.setAttribute('aria-expanded', String(b.classList.contains('open'))); return; }
+        b.classList.remove('open'); window.BMview(v);
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.classList.contains('open')) { b.classList.remove('open'); paint(); } });
+    }
+    function paint() {
+      b.setAttribute('data-v', ROLE);
+      b.innerHTML = '<button type="button" data-v="x" class="cur" aria-expanded="false" title="Switch view">👁️ Viewing as <b>' + VNAME[ROLE][1] + '</b> ▾</button><div class="opts">' +
+        ['admin', 'teacher', 'student'].map(function (k) { return '<button type="button" data-v="' + k + '"' + (k === ROLE ? ' aria-current="true"' : '') + '>' + VNAME[k][0] + ' ' + VNAME[k][1] + (k === 'admin' ? ' (you)' : ' view') + '</button>'; }).join('') + '</div>';
+    }
+    paint();
+  }
+  window.BMview = function (v) {
+    if (REAL !== 'admin' || !PAY || !VNAME[v] || v === ROLE) return;
+    function go(V) {
+      VFS = V; ROLE = v; MODE = v === 'student' ? 'student' : 'teacher'; CLASSES = v === 'teacher' ? ['as', 'a2', 'ig1', 'ig2'] : null; ALLOW = null; ALLOWF = null;
+      if (v === 'teacher' && !VFS['my-students.html']) { try { var mp = mkStudentsPage(); if (mp) VFS['my-students.html'] = mp; } catch (e) {} }
+      theme(v); viewBar();
+      if (location.hash && location.hash !== '#/index.html') location.hash = '#/index.html'; else route();
+      toast(v === 'admin' ? 'Back to your admin view.' : v === 'teacher' ? 'Teacher view: what a teacher of every class sees.' : 'Student view: what students see. Your answers here stay on this device.');
+    }
+    if (VCACHE[v]) { go(VCACHE[v]); return; }
+    toast('Opening the ' + VNAME[v][1].toLowerCase() + ' view…');
+    loadAll({ r: v, k: PAY.k }).then(function (V) { VCACHE[v] = V; setStatus('Sign in'); go(V); }, function () { setStatus('Sign in'); toast('Could not open that view. Check your internet connection.'); });
+  };
+  window.BMinfo = function () { return { role: ROLE, real: REAL, user: DISPLAY, name: NAME }; };
+  window.BMhas = function (p) { return !!(VFS && VFS[p] != null); };
+  /* ---------- new logo and "Powered by Habib" on every page ---------- */
+  var UI = "<style id=\"bmxcss\">/* Biology Masterclass \u00b7 new interface layer */\nhtml.bmx header.top nav.crumbs, html.bmx header.top #bmMenu, html.bmx header.top .bm-menu { display: none !important; }\nhtml.bmx header.top { position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 14px rgba(15, 23, 42, .12); }\nhtml.bmx header.top > .wrap { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px 14px; height: auto; min-height: 60px; }\nhtml.bmx header.top .bm-role { display: none !important; }\nhtml.bmx header.top .logo { margin-right: auto; }\n.bmx-nav { display: flex; align-items: center; font: 600 15px/1.2 \"Atkinson Hyperlegible\", system-ui, sans-serif; }\n.bmx-menus { display: flex; align-items: center; gap: 4px; }\n.bmx-nav .bmx-btn, .bmx-nav .bmx-home, .bmx-burger {\n  display: inline-flex; align-items: center; gap: 6px; padding: 9px 12px; border-radius: 10px; border: 0; background: transparent;\n  color: inherit; font: inherit; cursor: pointer; text-decoration: none; white-space: nowrap; width: auto; margin: 0; }\n.bmx-nav .bmx-btn:hover, .bmx-nav .bmx-home:hover, .bmx-dd.open > .bmx-btn { background: rgba(127, 127, 127, .16); }\n.bmx-nav .bmx-btn:focus-visible, .bmx-nav a:focus-visible, .bmx-burger:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }\n.bmx-nav .car { font-size: 11px; opacity: .7; transition: transform .15s; }\n.bmx-dd.open .car { transform: rotate(180deg); }\n.bmx-dd { position: relative; }\n.bmx-pan {\n  display: none; position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; min-width: 270px; max-height: 75vh; overflow: auto;\n  background: var(--card, #fff); color: var(--ink, #111827); border: 1px solid var(--line, #e5e7eb); border-radius: 16px;\n  box-shadow: 0 18px 40px rgba(15, 23, 42, .22); padding: 8px; }\n.bmx-me .bmx-pan { left: auto; right: 0; }\n.bmx-dd.open > .bmx-pan { display: block; }\n.bmx-pan a { display: block; padding: 9px 12px; border-radius: 10px; color: inherit !important; text-decoration: none; }\n.bmx-pan a b { display: block; font-weight: 700; font-size: 15px; }\n.bmx-pan a small { display: block; font-weight: 400; font-size: 13px; opacity: .7; margin-top: 2px; }\n.bmx-pan a:hover, .bmx-pan a:focus { background: var(--soft, #f1f5f9); outline: none; }\n.bmx-pan a[aria-current] { box-shadow: inset 3px 0 0 var(--brand, #15803d); }\n.bmx-pan.wide { display: none; width: min(720px, 92vw); padding: 14px; gap: 18px; }\n.bmx-dd.open > .bmx-pan.wide { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }\n.bmx-col { min-width: 0; }\n.bmx-all { font-weight: 800 !important; color: var(--brand, #15803d) !important; margin-bottom: 4px; }\n.bmx-gh { margin: 8px 12px 2px; font: 800 11px/1.4 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }\n.bmx-list a { padding: 6px 12px; font-size: 14px; font-weight: 500; }\n.bmx-nav .bmx-burger { display: none; }\n\n/* home page */\n.bmx-welcome {\n  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin: 18px 0; padding: 22px 24px;\n  border-radius: 20px; background: linear-gradient(135deg, var(--soft, #ecfdf5), var(--card, #fff)); border: 1px solid var(--line, #e5e7eb); }\n.bmx-welcome h1 { margin: 0 0 4px; font-size: clamp(22px, 3.2vw, 30px); }\n.bmx-welcome p { margin: 0; opacity: .8; }\n.bmx-jump { display: flex; flex-direction: column; gap: 6px; min-width: min(100%, 300px); font-weight: 700; font-size: 14px; }\n.bmx-jump select {\n  font: 500 16px system-ui, sans-serif; padding: 11px 12px; border-radius: 12px; border: 1.5px solid var(--line, #cbd5e1);\n  background: var(--card, #fff); color: var(--ink, #111827); cursor: pointer; }\n.bmx-jump select:focus { outline: 3px solid #38bdf8; outline-offset: 1px; }\n.bmx-hide { display: none !important; }\n.bmx-console { padding: 20px 22px !important; }\n.bmx-console .ttiles { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important; gap: 10px !important; }\n.bmx-console .ttiles > a { margin: 0 !important; padding: 12px 14px !important; min-height: 0 !important; }\n.bmx-console .ttiles > a span { font-size: 13px; opacity: .85; }\ndetails.bmx-more { margin: 22px 0; border: 1px solid var(--line, #e5e7eb); border-radius: 18px; background: var(--card, #fff); }\ndetails.bmx-more > summary { cursor: pointer; padding: 16px 20px; font-weight: 800; font-size: 18px; list-style: none; }\ndetails.bmx-more > summary::-webkit-details-marker { display: none; }\ndetails.bmx-more > summary::after { content: '\u25be'; float: right; opacity: .6; }\ndetails.bmx-more[open] > summary::after { content: '\u25b4'; }\ndetails.bmx-more > section { margin: 0 !important; padding-top: 0 !important; }\n\n/* phones and narrow windows: one Menu button opens all groups */\n@media (max-width: 900px) {\n  .bmx-nav .bmx-burger { display: inline-flex; background: rgba(127, 127, 127, .16); }\n  .bmx-nav { margin-left: auto; }\n  .bmx-menus { display: none; }\n  .bmx-nav.open .bmx-menus {\n    display: flex; flex-direction: column; align-items: stretch; position: absolute; left: 8px; right: 8px; top: 100%; z-index: 40; margin-top: 6px;\n    max-height: calc(100vh - 90px); overflow: auto; background: var(--card, #fff); color: var(--ink, #111827); border: 1px solid var(--line, #e5e7eb);\n    border-radius: 18px; padding: 8px; box-shadow: 0 18px 40px rgba(15, 23, 42, .25); }\n  html.bmx header.top > .wrap { position: relative; flex-wrap: nowrap; }\n  .bmx-nav .bmx-btn, .bmx-nav .bmx-home { width: 100%; justify-content: space-between; padding: 13px 14px; font-size: 16px; }\n  .bmx-pan, .bmx-pan.wide { position: static; box-shadow: none; border: 0; width: auto; max-height: none; padding: 0 0 6px 8px; min-width: 0; }\n  .bmx-dd.open > .bmx-pan.wide { grid-template-columns: 1fr; gap: 6px; }\n  .bmx-console .ttiles { grid-template-columns: 1fr 1fr !important; }\n  .bmx-console .ttiles > a span { display: none; }\n}\n@media (max-width: 420px) { .bmx-console .ttiles > a { padding: 10px !important; font-size: 14px; } }\n@media print { .bmx-nav, .bmx-welcome .bmx-jump { display: none !important; } }\n<\/style><script>/* Biology Masterclass \u00b7 new interface layer (dropdown menus, tidier home page). Runs inside every page. */\n(function () {\n  'use strict';\n  var P = window.parent, info = (P.BMinfo && P.BMinfo()) || { role: window.BM_ROLE || 'student', real: '', user: window.BM_USER || '' };\n  var role = info.role, path = window.__VPATH || '', has = function (p) { try { return !P.BMhas || P.BMhas(p); } catch (e) { return true; } };\n  var ok = function (h) { try { return !P.BMallowed || P.BMallowed(h, path); } catch (e) { return true; } };\n  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>\"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]; }); };\n\n  function menus() {\n    var S = window.SITE || {}, C = S.courses || {}, al = (C.alevel && C.alevel.chapters) || [], ig = (C.igcse && C.igcse.chapters) || [];\n    var courses = { id: 'courses', ic: '\ud83d\udcda', t: 'Courses', wide: true, cols: [] };\n    if (al.length && ok('/as-a-level/index.html')) courses.cols.push({ h: 'AS & A Level 9700', all: '/as-a-level/index.html', groups: [\n      { h: 'AS Level', items: al.filter(function (c) { return c.level === 'AS' || c.n <= 11; }).map(function (c) { return [c.n + '. ' + c.title, '/as-a-level/chapter.html?c=' + c.n]; }) },\n      { h: 'A Level', items: al.filter(function (c) { return !(c.level === 'AS' || c.n <= 11); }).map(function (c) { return [c.n + '. ' + c.title, '/as-a-level/chapter.html?c=' + c.n]; }) }] });\n    if (ig.length && ok('/igcse/index.html')) courses.cols.push({ h: 'IGCSE 0610', all: '/igcse/index.html', groups: [\n      { h: '', items: ig.map(function (c) { return [c.n + '. ' + c.title, '/igcse/chapter.html?c=' + c.n]; }) }] });\n    var practice = { id: 'practice', ic: '\ud83d\udcdd', t: 'Practice', items: [\n      ['\ud83d\udcdd Mock exams', '/mock.html', 'Full papers with timing'], ['\u26a1 Question Rush', '/rush.html', '90-second speed round'], ['\ud83c\udfc6 Leaderboard', '/leaderboard.html', 'Who is leading this week'],\n      ['\u274c My mistakes', '/mistakes.html', 'Questions to try again'], ['\ud83c\udccf Flashcards', '/cards.html', 'Smart review cards'], ['\ud83d\udcc8 My progress', '/my-progress.html', 'Scores by chapter'],\n      ['\ud83d\uddd3\ufe0f Planner', '/planner.html', 'Plan your revision'], ['\ud83e\uddf0 Study tools', '/tools.html', 'Command words and more']] };\n    var learn = { id: 'learn', ic: '\ud83c\udfac', t: 'Resources', items: [\n      ['\ud83e\uddea Interactive lessons', '/resources.html?r=lessons', 'Every chapter'], ['\ud83c\udfac Videos', '/resources.html?r=videos', 'Animated explanations'],\n      ['\ud83d\udcd8 Notes & coursebook', '/resources.html?r=notes', 'Read or download'], ['\ud83d\udcdd Topic questions', '/resources.html?r=practice', 'With mark schemes']] };\n    var M = [courses, practice, learn];\n    if (role === 'teacher' || role === 'admin') {\n      var t = { id: 'teach', ic: role === 'admin' ? '\ud83d\udee1\ufe0f' : '\ud83c\udfeb', t: role === 'admin' ? 'Admin' : 'My classes', items: [] };\n      if (role === 'admin') t.items.push(['\ud83d\udc65 Accounts', '/admin.html', 'Teachers, students, passwords'], ['\ud83d\udd04 Merge teacher files', '/settings.html#adminp', 'Combine classes and results']);\n      if (role === 'teacher') t.items.push(['\u2795 Add students', '/my-students.html', 'Logins for your classes']);\n      t.items.push(['\ud83c\udfeb Classes', '/settings.html#classes', 'Create and rename classes'], ['\ud83d\udc69\ud83c\udffe\u200d\ud83c\udf93 Students & photos', '/settings.html#class', 'Who is in each class'],\n        ['\ud83d\udcca Class progress', '/settings.html#progress', 'Scores by student and chapter'], ['\ud83d\udd11 Student logins', '/settings.html#accounts', 'Usernames and login slips'],\n        ['\ud83d\udce5 Progress files', '/settings.html#importp', 'Open files students send']);\n      M.push(t);\n    }\n    M.forEach(function (m) { if (m.items) m.items = m.items.filter(function (i) { var f = i[1].split(/[?#]/)[0].slice(1); return has(f) && ok(i[1]); }); });\n    return M.filter(function (m) { return m.wide ? m.cols.length : m.items.length; });\n  }\n\n  function itemHTML(i) { return '<a href=\"' + i[1] + '\" role=\"menuitem\"><b>' + esc(i[0]) + '<\/b>' + (i[2] ? '<small>' + esc(i[2]) + '<\/small>' : '') + '<\/a>'; }\n  function panelHTML(m) {\n    if (!m.wide) return '<div class=\"bmx-pan\" role=\"menu\">' + m.items.map(itemHTML).join('') + '<\/div>';\n    return '<div class=\"bmx-pan wide\" role=\"menu\">' + m.cols.map(function (c) {\n      return '<div class=\"bmx-col\"><a class=\"bmx-all\" href=\"' + c.all + '\" role=\"menuitem\">' + esc(c.h) + ' \u00b7 overview \u203a<\/a>' + c.groups.map(function (g) {\n        return (g.h ? '<div class=\"bmx-gh\">' + esc(g.h) + '<\/div>' : '') + '<div class=\"bmx-list\">' + g.items.map(function (i) { return '<a href=\"' + i[1] + '\" role=\"menuitem\">' + esc(i[0]) + '<\/a>'; }).join('') + '<\/div>';\n      }).join('') + '<\/div>';\n    }).join('') + '<\/div>';\n  }\n\n  function header() {\n    var h = document.querySelector('header.top'); if (!h || h.querySelector('.bmx-nav')) return;\n    var wrap = h.querySelector('.wrap') || h, M = menus(), who = info.name || info.user || '';\n    var nav = document.createElement('nav'); nav.className = 'bmx-nav'; nav.setAttribute('aria-label', 'Main menu');\n    nav.innerHTML = '<button type=\"button\" class=\"bmx-burger\" aria-expanded=\"false\" aria-controls=\"bmxMenus\">\u2630 Menu<\/button>' +\n      '<div class=\"bmx-menus\" id=\"bmxMenus\">' +\n      '<a class=\"bmx-home\" href=\"/index.html\">\ud83c\udfe0 Home<\/a>' +\n      M.map(function (m) { return '<div class=\"bmx-dd\" data-id=\"' + m.id + '\"><button type=\"button\" class=\"bmx-btn\" aria-haspopup=\"true\" aria-expanded=\"false\">' + m.ic + ' ' + esc(m.t) + ' <span class=\"car\">\u25be<\/span><\/button>' + panelHTML(m) + '<\/div>'; }).join('') +\n      '<div class=\"bmx-dd bmx-me\" data-id=\"me\"><button type=\"button\" class=\"bmx-btn\" aria-haspopup=\"true\" aria-expanded=\"false\">\ud83d\udc64 ' + esc(who || 'Account') + ' <span class=\"car\">\u25be<\/span><\/button>' +\n      '<div class=\"bmx-pan\" role=\"menu\"><a href=\"#\" data-act=\"theme\" role=\"menuitem\"><b>\ud83c\udf13 Light / dark mode<\/b><small>Switch the colours<\/small><\/a><a href=\"#\" data-act=\"out\" role=\"menuitem\"><b>\ud83d\udd12 Sign out<\/b><small>Leave this device signed out<\/small><\/a><\/div><\/div>' +\n      '<\/div>';\n    wrap.appendChild(nav);\n    try { nav.style.color = getComputedStyle(h.querySelector('.logo') || h).color; } catch (e) {}\n    document.documentElement.classList.add('bmx');\n    var cur = path.split('?')[0];\n    [].forEach.call(nav.querySelectorAll('a[href^=\"/\"]'), function (a) { if (a.getAttribute('href').slice(1).split(/[?#]/)[0] === cur && !/[?#]/.test(a.getAttribute('href'))) a.setAttribute('aria-current', 'page'); });\n    function close(except) { [].forEach.call(nav.querySelectorAll('.bmx-dd.open'), function (d) { if (d !== except) { d.classList.remove('open'); d.querySelector('.bmx-btn').setAttribute('aria-expanded', 'false'); } }); }\n    nav.addEventListener('click', function (e) {\n      var b = e.target.closest('.bmx-btn'), act = e.target.closest('[data-act]'), burger = e.target.closest('.bmx-burger');\n      if (burger) { var o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o)); return; }\n      if (b) { var d = b.parentNode, on = !d.classList.contains('open'); close(d); d.classList.toggle('open', on); b.setAttribute('aria-expanded', String(on)); if (on) { var f = d.querySelector('.bmx-pan a'); if (f && e.detail === 0) f.focus(); } return; }\n      if (act) { e.preventDefault(); e.stopPropagation(); close(); if (act.getAttribute('data-act') === 'out') { if (P.BMlogout) P.BMlogout(); } else { var t = document.getElementById('bmTheme'); if (t) t.click(); } return; }\n      if (e.target.closest('a')) { close(); nav.classList.remove('open'); }\n    });\n    document.addEventListener('click', function (e) { if (!e.target.closest('.bmx-nav')) { close(); } });\n    document.addEventListener('keydown', function (e) {\n      if (e.key === 'Escape') { var o = nav.querySelector('.bmx-dd.open'); close(); nav.classList.remove('open'); if (o) o.querySelector('.bmx-btn').focus(); }\n      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && e.target.closest('.bmx-pan')) {\n        e.preventDefault(); var L = [].slice.call(e.target.closest('.bmx-pan').querySelectorAll('a')), i = L.indexOf(e.target);\n        var n = L[(i + (e.key === 'ArrowDown' ? 1 : -1) + L.length) % L.length]; if (n) n.focus();\n      }\n    });\n  }\n\n  function jumpList() {\n    var S = window.SITE || {}, C = S.courses || {}, al = (C.alevel && C.alevel.chapters) || [], ig = (C.igcse && C.igcse.chapters) || [];\n    if (!al.length && !ig.length) return '';\n    var g = function (lab, list, base) { return list.length ? '<optgroup label=\"' + esc(lab) + '\">' + list.map(function (c) { return '<option value=\"' + base + c.n + '\">' + c.n + '. ' + esc(c.title) + '<\/option>'; }).join('') + '<\/optgroup>' : ''; };\n    var as = al.filter(function (c) { return c.level === 'AS' || c.n <= 11; }), a2 = al.filter(function (c) { return !(c.level === 'AS' || c.n <= 11); });\n    return '<label class=\"bmx-jump\"><span>\ud83d\udd0e Jump to a chapter<\/span><select aria-label=\"Jump to a chapter\"><option value=\"\">Choose a chapter or topic\u2026<\/option>' +\n      g('AS Level 9700', as, '/as-a-level/chapter.html?c=') + g('A Level 9700', a2, '/as-a-level/chapter.html?c=') + g('IGCSE 0610', ig, '/igcse/chapter.html?c=') + '<\/select><\/label>';\n  }\n\n  function home() {\n    if (path !== 'index.html' || document.documentElement.classList.contains('bmx-home-done')) return;\n    var main = document.querySelector('main'); if (!main) return;\n    document.documentElement.classList.add('bmx-home-done', 'bmx-homepage');\n    var hero = main.querySelector(':scope > .hero'), con = main.querySelector(':scope > .tconsole');\n    var bar = document.createElement('section'); bar.className = 'bmx-welcome';\n    var hr = new Date().getHours(), greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening', nm = info.name || info.user || '';\n    bar.innerHTML = '<div><h1>' + greet + (nm ? ', ' + esc(nm.split(/[ .]/)[0].charAt(0) + nm.split(/[ .]/)[0].slice(1).toLowerCase()) : '') + ' \ud83d\udc4b<\/h1><p>' +\n      (role === 'admin' ? 'Admin console \u00b7 manage accounts, classes and every course.' : role === 'teacher' ? 'Your classes, lessons and student results.' : 'Pick up where you left off, or jump straight to a chapter.') + '<\/p><\/div>' + jumpList();\n    main.insertBefore(bar, main.firstChild);\n    if (hero) hero.classList.add('bmx-hide');\n    if (con) { con.classList.add('bmx-console'); var h2 = con.querySelector('h2'), p = con.querySelector('h2 + p, p'); if (p) p.classList.add('bmx-hide'); if (h2) h2.textContent = role === 'admin' ? '\ud83d\udee1\ufe0f Admin tools' : '\ud83c\udfeb Teacher tools'; }\n    var sel = bar.querySelector('select'); if (sel) sel.addEventListener('change', function () { if (sel.value && window.BMgo) window.BMgo(sel.value); });\n    [].forEach.call(main.querySelectorAll(':scope > section.sec'), function (s) {\n      var h = s.querySelector('h2'); if (!h || !/What you get/i.test(h.textContent)) return;\n      var d = document.createElement('details'); d.className = 'bmx-more'; d.innerHTML = '<summary>' + esc(h.textContent) + '<\/summary>';\n      s.parentNode.insertBefore(d, s); h.remove(); d.appendChild(s);\n    });\n  }\n\n  function run() { try { header(); } catch (e) {} try { home(); } catch (e) {} }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { run(); setTimeout(run, 120); setTimeout(run, 500); }); else { run(); setTimeout(run, 120); }\n})();\n<\/script>";
+  function brandScript() {
+    return '<style id="bmbrand">header.top .logo i.bm-lg{background:transparent!important;padding:0!important;overflow:hidden;width:34px!important;height:34px!important;border-radius:10px!important;box-shadow:none!important}header.top .logo i.bm-lg img{width:100%;height:100%;display:block}.bm-pow{white-space:nowrap}</style>' +
+      '<script>(function(){function b(){var i=document.querySelector("header.top .logo i");if(i&&!i.classList.contains("bm-lg")){i.classList.add("bm-lg");i.innerHTML=\'<img alt="" src="\'+parent.BM_LOGO+\'">\'}' +
+      'var f=document.querySelector("footer .wrap")||document.querySelector("footer");if(f&&!f.querySelector(".bm-pow"))f.insertAdjacentHTML("beforeend",\' · <span class="bm-pow">Powered by <b>Habib</b></span>\')}' +
+      'document.addEventListener("DOMContentLoaded",function(){b();setTimeout(b,80);setTimeout(b,450)})})();<\/script>' + UI;
+  }
   function esc(s) { return String(s).replace(/<\/script/gi, '<\\/script'); }
   function render(path, search, hash) {
     if (!allowed(path, search)) { path = 'index.html'; search = ''; hash = ''; toast('That page is not part of your class.'); }
@@ -367,9 +419,168 @@ button{width:100%;margin-top:18px;font:700 17px system-ui;padding:13px;border:0;
       (hash ? 'document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){var el=document.getElementById(' + JSON.stringify(hash.slice(1)) + ');if(el)el.scrollIntoView()},400)});' : '') + 'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(!h)return;if(h.charAt(0)==="#"){e.preventDefault();window.__H.hash=h;var el=h.length>1&&document.getElementById(h.slice(1));if(el&&el.scrollIntoView)el.scrollIntoView();return}if(/^(https?:|mailto:|tel:|blob:|data:)/i.test(h)){a.target="_blank";a.rel="noopener";return}e.preventDefault();parent.BMnav(h,' + JSON.stringify(path) + ')},true);<\/script>';
     var m = html.match(/<meta charset=[^>]*>/i);
     html = m ? html.replace(m[0], m[0] + boot) : boot + html;
-    html = html.replace(/<\/head>/i, function () { return roleStyle() + extraScript(path) + '</head>'; });
+    html = html.replace(/<\/head>/i, function () { return roleStyle() + extraScript(path) + brandScript() + '</head>'; });
     frame.srcdoc = html;
     document.title = (path.indexOf('interactives/') === 0 ? path.split('/').pop().replace('_Interactive.html', '').replace(/_/g, ' ') + ' · ' : '') + 'Biology Masterclass · ' + (ROLE === 'admin' ? 'Admin' : MODE === 'teacher' ? 'Teacher' : 'Student');
   }
+})();
+</script><script>
+/* Biology Masterclass · floating scientific calculator (works offline, no outside files) */
+(function () {
+  'use strict';
+  var deg = true, ans = 0, open = false;
+  try { deg = localStorage.getItem('bm.calc.deg') !== '0'; } catch (e) {}
+  var css = '#bmCalcBtn{position:fixed;right:16px;bottom:16px;z-index:45;width:54px;height:54px;border-radius:50%;border:0;background:#0f172a;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;display:none;place-items:center;padding:0}' +
+    'body.bm-in #bmCalcBtn{display:grid}#bmCalcBtn:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}#bmCalcBtn svg{width:26px;height:26px}' +
+    '#bmCalc{position:fixed;right:16px;bottom:80px;z-index:46;width:330px;max-width:calc(100vw - 16px);background:#0f172a;color:#f8fafc;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.45);padding:12px;font:15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:none}' +
+    '#bmCalc.on{display:block}#bmCalc .hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}#bmCalc .hd b{flex:1;font-size:14px;letter-spacing:.04em;color:#cbd5e1}' +
+    '#bmCalc .hd button{width:auto;margin:0;padding:6px 10px;border-radius:10px;border:0;background:#1e293b;color:#e2e8f0;font:700 13px system-ui;cursor:pointer}' +
+    '#bmCalc .scr{background:#e2f3e8;color:#0f172a;border-radius:12px;padding:8px 10px;margin-bottom:10px}' +
+    '#bmCalc .scr input{width:100%;border:0;background:transparent;font:500 18px/1.3 ui-monospace,Consolas,monospace;color:#0f172a;outline:none;padding:0;margin:0;box-shadow:none}' +
+    '#bmCalc .res{font:700 26px/1.25 ui-monospace,Consolas,monospace;text-align:right;min-height:32px;word-break:break-all}#bmCalc .res sup{font-size:15px}#bmCalc .res.err{color:#b91c1c;font-size:20px}' +
+    '#bmCalc .mode{font:700 11px system-ui;color:#15803d;letter-spacing:.08em}' +
+    '#bmCalc .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}' +
+    '#bmCalc .keys button{width:auto;margin:0;padding:0;height:40px;border-radius:10px;border:0;background:#334155;color:#f8fafc;font:600 15px system-ui;cursor:pointer;touch-action:manipulation}' +
+    '#bmCalc .keys button.f{background:#1e293b;color:#bae6fd;font-size:13px}#bmCalc .keys button.n{background:#475569;font-size:17px}' +
+    '#bmCalc .keys button.op{background:#0e7490}#bmCalc .keys button.eq{background:#16a34a}#bmCalc .keys button.cl{background:#b45309}' +
+    '#bmCalc .keys button:active{transform:scale(.96)}#bmCalc button:focus-visible{outline:2px solid #38bdf8;outline-offset:1px}' +
+    '@media (max-width:480px){#bmCalc{right:8px;left:8px;width:auto;bottom:76px}#bmCalc .keys button{height:44px}#bmCalcBtn{right:12px;bottom:12px}}' +
+    '@media print{#bmCalc,#bmCalcBtn{display:none!important}}';
+  var KEYS = [
+    ['DEG', 'mode', 'f'], ['(', '(', 'f'], [')', ')', 'f'], ['⌫', 'del', 'cl'], ['AC', 'ac', 'cl'],
+    ['sin', 'sin(', 'f'], ['cos', 'cos(', 'f'], ['tan', 'tan(', 'f'], ['ln', 'ln(', 'f'], ['log', 'log(', 'f'],
+    ['sin⁻¹', 'sin⁻¹(', 'f'], ['cos⁻¹', 'cos⁻¹(', 'f'], ['tan⁻¹', 'tan⁻¹(', 'f'], ['eˣ', 'e^(', 'f'], ['10ˣ', '10^(', 'f'],
+    ['x²', '²', 'f'], ['xʸ', '^', 'f'], ['√', '√(', 'f'], ['1/x', '^(−1)', 'f'], ['n!', '!', 'f'],
+    ['7', '7', 'n'], ['8', '8', 'n'], ['9', '9', 'n'], ['÷', '÷', 'op'], ['π', 'π', 'f'],
+    ['4', '4', 'n'], ['5', '5', 'n'], ['6', '6', 'n'], ['×', '×', 'op'], ['%', '%', 'f'],
+    ['1', '1', 'n'], ['2', '2', 'n'], ['3', '3', 'n'], ['−', '−', 'op'], ['Ans', 'Ans', 'f'],
+    ['0', '0', 'n'], ['.', '.', 'n'], ['×10ⁿ', '×10^', 'f'], ['+', '+', 'op'], ['=', 'eq', 'eq']];
+  var LABEL = { 'sin⁻¹': 'inverse sine', 'cos⁻¹': 'inverse cosine', 'tan⁻¹': 'inverse tangent', 'eˣ': 'e to the power', '10ˣ': 'ten to the power', 'x²': 'squared', 'xʸ': 'to the power', '√': 'square root', '1/x': 'reciprocal', 'n!': 'factorial', '⌫': 'delete', 'AC': 'clear all', '×10ⁿ': 'times ten to the power', '−': 'minus', '÷': 'divide', '×': 'times' };
+
+  /* ---------- maths: a small, safe expression reader (no eval) ---------- */
+  function tokens(s) {
+    s = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/sin⁻¹/g, 'asin').replace(/cos⁻¹/g, 'acos').replace(/tan⁻¹/g, 'atan')
+      .replace(/²/g, '^2').replace(/³/g, '^3').replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/\s+/g, '');
+    var t = [], m, re = /(\d+\.?\d*|\.\d+)|([A-Za-z]+)|([-+*/^()!%,])/y;
+    re.lastIndex = 0;
+    while (re.lastIndex < s.length) {
+      m = re.exec(s); if (!m) throw new Error('syntax');
+      if (m[1] != null) t.push({ k: 'n', v: parseFloat(m[1]) });
+      else if (m[2] != null) {
+        var w = m[2].toLowerCase(), names = ['asin', 'acos', 'atan', 'sin', 'cos', 'tan', 'sqrt', 'ln', 'log', 'ans', 'pi', 'e'];
+        while (w.length) { var hit = null; for (var i = 0; i < names.length; i++) if (w.indexOf(names[i]) === 0) { hit = names[i]; break; } if (!hit) throw new Error('syntax'); t.push({ k: 'id', v: hit }); w = w.slice(hit.length); }
+      } else t.push({ k: 'op', v: m[3] });
+    }
+    var open = 0; t.forEach(function (x) { if (x.v === '(') open++; if (x.v === ')') open--; });
+    while (open-- > 0) t.push({ k: 'op', v: ')' });
+    return t;
+  }
+  var FN = { sin: 1, cos: 1, tan: 1, asin: 1, acos: 1, atan: 1, sqrt: 1, ln: 1, log: 1 };
+  function evaluate(src) {
+    var t = tokens(src), i = 0;
+    if (!t.length) throw new Error('empty');
+    var peek = function () { return t[i]; }, eat = function (v) { if (t[i] && t[i].v === v) { i++; return true; } return false; };
+    var r = deg ? Math.PI / 180 : 1, tiny = 1e-12;
+    function startsPrimary(x) { return x && (x.k === 'n' || x.k === 'id' || x.v === '('); }
+    function expr() { var v = term(); for (;;) { if (eat('+')) v += term(); else if (eat('-')) v -= term(); else return v; } }
+    function term() { var v = unary(); for (;;) { if (eat('*')) v *= unary(); else if (eat('/')) { var d = unary(); if (d === 0) throw new Error('math'); v /= d; } else if (startsPrimary(peek())) v *= power(); else return v; } }
+    function unary() { if (eat('-')) return -unary(); if (eat('+')) return unary(); return power(); }
+    function power() { var b = postfix(); if (eat('^')) { var e = unary(); var p = Math.pow(b, e); if (isNaN(p)) throw new Error('math'); return p; } return b; }
+    function fact(n) { if (n < 0 || n !== Math.floor(n) || n > 170) throw new Error('math'); var f = 1; for (var k = 2; k <= n; k++) f *= k; return f; }
+    function postfix() { var v = primary(); for (;;) { if (eat('!')) v = fact(v); else if (eat('%')) v = v / 100; else return v; } }
+    function primary() {
+      var x = t[i++]; if (!x) throw new Error('syntax');
+      if (x.k === 'n') return x.v;
+      if (x.v === '(') { var v = expr(); if (!eat(')')) throw new Error('syntax'); return v; }
+      if (x.k === 'id') {
+        if (x.v === 'pi') return Math.PI; if (x.v === 'e') return Math.E; if (x.v === 'ans') return ans;
+        if (FN[x.v]) {
+          var a = eat('(') ? (function () { var q = expr(); if (!eat(')')) throw new Error('syntax'); return q; })() : power();
+          switch (x.v) {
+            case 'sin': return clean(Math.sin(a * r));
+            case 'cos': return clean(Math.cos(a * r));
+            case 'tan': if (Math.abs(Math.cos(a * r)) < tiny) throw new Error('math'); return clean(Math.tan(a * r));
+            case 'asin': if (a < -1 || a > 1) throw new Error('math'); return Math.asin(a) / r;
+            case 'acos': if (a < -1 || a > 1) throw new Error('math'); return Math.acos(a) / r;
+            case 'atan': return Math.atan(a) / r;
+            case 'sqrt': if (a < 0) throw new Error('math'); return Math.sqrt(a);
+            case 'ln': if (a <= 0) throw new Error('math'); return Math.log(a);
+            case 'log': if (a <= 0) throw new Error('math'); return Math.log10(a);
+          }
+        }
+      }
+      throw new Error('syntax');
+    }
+    function clean(v) { return Math.abs(v) < tiny ? 0 : v; }
+    var out = expr(); if (i < t.length) throw new Error('syntax');
+    if (!isFinite(out)) throw new Error('math');
+    return out;
+  }
+  function show(v) {
+    var a = Math.abs(v);
+    if (a !== 0 && (a >= 1e10 || a < 1e-3)) {
+      var s = v.toExponential(9).split('e'), m = s[0].replace(/\.?0+$/, ''), n = +s[1];
+      return m.replace('-', '−') + '×10<sup>' + String(n).replace('-', '−') + '</sup>';
+    }
+    var r = parseFloat(v.toPrecision(10));
+    return String(r).replace('-', '−');
+  }
+
+  /* ---------- the panel ---------- */
+  function build() {
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var btn = document.createElement('button'); btn.id = 'bmCalcBtn'; btn.type = 'button'; btn.title = 'Calculator'; btn.setAttribute('aria-label', 'Open calculator'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'bmCalc');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><rect x="7" y="5" width="10" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg>';
+    var p = document.createElement('div'); p.id = 'bmCalc'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Scientific calculator');
+    p.innerHTML = '<div class="hd"><b>🧮 CALCULATOR</b><button type="button" data-k="close" aria-label="Close calculator">✕</button></div>' +
+      '<div class="scr"><div class="mode" id="bmCMode"></div><input id="bmCIn" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Calculation"><div class="res" id="bmCOut" aria-live="polite">0</div></div>' +
+      '<div class="keys">' + KEYS.map(function (k) { return '<button type="button" class="' + k[2] + '" data-k="' + k[1].replace(/"/g, '&quot;') + '"' + (LABEL[k[0]] ? ' aria-label="' + LABEL[k[0]] + '"' : '') + '>' + k[0] + '</button>'; }).join('') + '</div>';
+    document.body.appendChild(p); document.body.appendChild(btn);
+    var inp = p.querySelector('#bmCIn'), out = p.querySelector('#bmCOut'), md = p.querySelector('#bmCMode'), mb = p.querySelector('[data-k=mode]'), done = false;
+    function paintMode() { md.textContent = deg ? 'DEG' : 'RAD'; mb.textContent = deg ? 'DEG' : 'RAD'; mb.setAttribute('aria-label', deg ? 'Angles in degrees. Switch to radians' : 'Angles in radians. Switch to degrees'); }
+    function insert(s) {
+      if (done) { inp.value = /^[×÷+−^²!%]/.test(s) ? 'Ans' : ''; done = false; }
+      var a = inp.selectionStart == null ? inp.value.length : inp.selectionStart, b = inp.selectionEnd == null ? a : inp.selectionEnd;
+      inp.value = inp.value.slice(0, a) + s + inp.value.slice(b); var c = a + s.length; try { inp.setSelectionRange(c, c); } catch (e) {}
+    }
+    function calc() {
+      if (!inp.value.trim()) return;
+      try { var v = evaluate(inp.value); ans = v; out.className = 'res'; out.innerHTML = show(v); done = true; }
+      catch (e) { out.className = 'res err'; out.textContent = e.message === 'math' ? 'Math error' : 'Syntax error'; }
+    }
+    function del() {
+      done = false; var a = inp.selectionStart, b = inp.selectionEnd;
+      if (a !== b) { inp.value = inp.value.slice(0, a) + inp.value.slice(b); inp.setSelectionRange(a, a); return; }
+      if (!a) return; var before = inp.value.slice(0, a), m = before.match(/(sin⁻¹\(|cos⁻¹\(|tan⁻¹\(|sin\(|cos\(|tan\(|ln\(|log\(|√\(|Ans|×10\^|e\^\(|10\^\()$/), n = m ? m[0].length : 1;
+      inp.value = before.slice(0, -n) + inp.value.slice(a); inp.setSelectionRange(a - n, a - n);
+    }
+    function toggle(on) {
+      open = on == null ? !open : on; p.classList.toggle('on', open); btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? 'Close calculator' : 'Open calculator');
+      if (open) { try { inp.focus(); } catch (e) {} } else { try { btn.focus(); } catch (e) {} }
+    }
+    p.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-k]'); if (!b) return; var k = b.getAttribute('data-k');
+      if (k === 'close') return toggle(false);
+      if (k === 'eq') calc(); else if (k === 'ac') { inp.value = ''; out.className = 'res'; out.textContent = '0'; done = false; }
+      else if (k === 'del') del(); else if (k === 'mode') { deg = !deg; try { localStorage.setItem('bm.calc.deg', deg ? '1' : '0'); } catch (x) {} paintMode(); if (done) { done = false; calc(); } }
+      else insert(k);
+      if (window.matchMedia && matchMedia('(pointer:fine)').matches) try { inp.focus(); } catch (x) {}
+    });
+    inp.addEventListener('input', function () { done = false; });
+    p.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); toggle(false); return; }
+      if (e.target === inp) {
+        if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); calc(); return; }
+        if (done && /^[0-9.(a-z]$/i.test(e.key)) { inp.value = ''; done = false; }
+        else if (done && /^[-+*/^!%]$/.test(e.key)) { inp.value = 'Ans'; done = false; }
+        var map = { '*': '×', '/': '÷', '-': '−' };
+        if (map[e.key]) { e.preventDefault(); insert(map[e.key]); }
+      }
+    });
+    btn.addEventListener('click', function () { toggle(); });
+    paintMode();
+    window.BMcalc = { evaluate: function (s, d) { var o = deg; if (d != null) deg = d; try { return evaluate(s); } finally { deg = o; } }, show: show, toggle: toggle };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
 </script><script>if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(function(){});</script></body></html>
