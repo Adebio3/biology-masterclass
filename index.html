@@ -121,7 +121,22 @@ body.bm-in #bmView{display:flex}#bmView .cur{opacity:.8}#bmView .cur:hover,#bmVi
       signedIn();
     });
   }
+  function lssTopUp() {
+    var p = PAY; if (!p || !p.fb || (p.k && p.k.lsss) || !window.BMfb) return;
+    window.BMfb().then(function (F) {
+      return new Promise(function (res) { var un = F.auth.onAuthStateChanged(function (u) { un(); res(u); }); }).then(function (u) {
+        if (!u) return;
+        var want = ['lsss'].concat(p.r === 'student' ? [] : ['lsst']);
+        return Promise.all(want.map(function (n) { return F.db.collection('keys').doc(n).get().then(function (d) { if (d.exists) p.k[n] = d.data().k; }, function () {}); })).then(function () {
+          if (!p.k.lsss) return;
+          var t = JSON.stringify(p); try { ss.setItem(LSK, t); if (ls.getItem(LSK)) ls.setItem(LSK, t); } catch (e) {}
+          return Promise.all(want.filter(function (n) { return p.k[n]; }).map(function (n) { return (PARTS[n] ? Promise.resolve(PARTS[n]) : getBin(n).then(function (u8) { return (PARTS[n] = openBin(u8, b64(p.k[n]))); })).then(function (x) { for (var f in x) VFS[f] = x[f]; }); })).then(function () { addPages(VFS, ROLE); });
+        });
+      });
+    }).catch(function () {});
+  }
   function signedIn() {
+    setTimeout(lssTopUp, 500);
     try { NAME = localStorage.getItem('bm.name.' + DISPLAY) || ''; } catch (e) {}
     if (MODE === 'student' && !NAME) { $('loginBox').hidden = true; $('nameBox').hidden = false; $('nm').focus(); return; }
     start();
