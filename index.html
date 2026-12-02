@@ -173,6 +173,32 @@ body.bm-in #bmView{display:flex}#bmView .cur{opacity:.8}#bmView .cur:hover,#bmVi
   $('pwSh') && ($('pwSh').onchange = function () { $('np1').type = $('np2').type = this.checked ? 'text' : 'password'; });
   /* ================= Firebase school system (Stage 2) ================= */
   var FB = null, fbP = null, FBDOMAIN = 'biology-masterclass.firebaseapp.com', FBV = '10.14.1', ME = null;
+  /* Pages run inside a frame, so their {...} objects come from a different window and the
+     database refuses them ("invalid-argument"). Copy such data into this window before saving. */
+  function own(v) {
+    if (v === null || typeof v !== 'object') return v;
+    if (Array.isArray(v)) return v.map(own);
+    if (Object.prototype.toString.call(v) === '[object Date]' && !(v instanceof Date)) return new Date(v.getTime());
+    var p = Object.getPrototypeOf(v);
+    if (p === Object.prototype) { var same = true; for (var k0 in v) { if (own(v[k0]) !== v[k0]) { same = false; break; } } if (same) return v; }
+    if (p === null || p === Object.prototype || (Object.getPrototypeOf(p) === null && p.constructor && p.constructor.name === 'Object')) {
+      var o = {}; for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) o[k] = own(v[k]); return o;
+    }
+    return v;
+  }
+  function fixRealm() {
+    var fs = firebase.firestore; if (!fs || fs.__bmRealm) return; fs.__bmRealm = 1;
+    function wrap(C, name, at) {
+      if (!C || !C.prototype || !C.prototype[name]) return;
+      var o = C.prototype[name];
+      C.prototype[name] = function () { var a = Array.prototype.slice.call(arguments); for (var i = at; i < a.length; i++) a[i] = own(a[i]); return o.apply(this, a); };
+    }
+    wrap(fs.DocumentReference, 'set', 0); wrap(fs.DocumentReference, 'update', 0);
+    wrap(fs.CollectionReference, 'add', 0);
+    wrap(fs.WriteBatch, 'set', 1); wrap(fs.WriteBatch, 'update', 1);
+    wrap(fs.Transaction, 'set', 1); wrap(fs.Transaction, 'update', 1);
+    wrap(fs.Query, 'where', 2); wrap(fs.CollectionReference, 'where', 2);
+  }
   function toEmail(u) { return canonU(u).toLowerCase() + '@' + FBDOMAIN; }
   function loadScript(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { no(new Error('net')); }; document.head.appendChild(s); }); }
   function fbReady() {
@@ -184,6 +210,8 @@ body.bm-in #bmView{display:flex}#bmView .cur{opacity:.8}#bmView .cur:hover,#bmVi
     }, Promise.resolve()).then(function () {
       if (!firebase.apps.length) firebase.initializeApp(window.BM_FIREBASE);
       FB = { auth: firebase.auth(), db: firebase.firestore(), fs: firebase.firestore };
+      fixRealm();
+
       return FB;
     });
     fbP.catch(function () { fbP = null; });
