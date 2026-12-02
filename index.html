@@ -597,11 +597,26 @@ body.bm-in #bmView{display:flex}#bmView .cur{opacity:.8}#bmView .cur:hover,#bmVi
   /* ================= question bank + marking (Stage 4) ================= */
   var BANK = {};
   function bankPath(n) { return n > 100 ? 'igcse/practice/topic-' + ('0' + (n - 100)).slice(-2) + '.html' : 'as-a-level/practice/chapter-' + ('0' + n).slice(-2) + '.html'; }
+  /* diagrams saved as separate files inside the lessons are turned into pictures that travel with the question */
+  function inlineImages(doc, page) {
+    var dir = page.replace(/[^\/]*$/, '');
+    [].forEach.call(doc.querySelectorAll('img[src]'), function (im) {
+      var src = im.getAttribute('src'); if (/^(data:|https?:|blob:)/.test(src)) return;
+      var parts = (dir + src.split(/[?#]/)[0]).split('/'), out = [];
+      parts.forEach(function (x) { if (x === '..') out.pop(); else if (x && x !== '.') out.push(x); });
+      var path = out.join('/'), v = VFS && VFS[path]; if (v == null) return;
+      v = String(v);
+      if (/^data:/.test(v)) im.setAttribute('src', v);
+      else if (/\.svg$/i.test(path)) im.setAttribute('src', 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(v))));
+      else im.setAttribute('src', 'data:image/' + (/\.jpe?g$/i.test(path) ? 'jpeg' : /\.gif$/i.test(path) ? 'gif' : /\.webp$/i.test(path) ? 'webp' : 'png') + ';base64,' + v);
+    });
+  }
   /* reads one chapter's practice page and returns its questions */
   window.BMbank = function (n) {
     if (BANK[n]) return BANK[n];
     var html = VFS && VFS[bankPath(n)]; if (!html) return null;
     var doc = new DOMParser().parseFromString(html, 'text/html'), root = function (h) { return (h || '').trim(); };
+    inlineImages(doc, bankPath(n));
     var mcq = [].map.call(doc.querySelectorAll('li.mq'), function (li, i) {
       var q = li.querySelector(':scope > p'), why = li.querySelector('.why');
       return { k: 'mcq', ch: n, i: i, q: root(q && q.innerHTML), o: [].map.call(li.querySelectorAll('.mo label'), function (l) { var c = l.cloneNode(true); [].forEach.call(c.querySelectorAll('input, b'), function (x) { x.remove(); }); return root(c.innerHTML); }), a: +li.getAttribute('data-a'), why: root(why && why.innerHTML), m: 1 };
