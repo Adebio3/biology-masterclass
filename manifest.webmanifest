@@ -1,6 +1,6 @@
 {
- "name": "Biology Masterclass",
- "short_name": "Biology",
+ "name": "Masterclass Academy",
+ "short_name": "Masterclass",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
