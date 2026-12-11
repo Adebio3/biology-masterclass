@@ -1,5 +1,5 @@
 /* Masterclass Academy: works offline after the first sign-in. */
-const V = 'bmw-s16-2026-12-11', BINS = ["./data/core-5358ece4cd.bin", "./data/teacher-608c0a2f92.bin", "./data/student-8e179d1db2.bin", "./data/admin-2e7d445d58.bin"];
+const V = 'bmw-s17-2026-12-11', BINS = ["./data/core-5358ece4cd.bin", "./data/teacher-608c0a2f92.bin", "./data/student-8e179d1db2.bin", "./data/admin-2e7d445d58.bin"];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(['./', './index.html'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
