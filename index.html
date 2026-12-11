@@ -811,7 +811,7 @@ function bmFixPages(V, FX) {
 }
   function addPages(V, role) {
     try { bmFixPages(V, BMFX); } catch (e) {}
-    try { for (var bk in V) if (typeof V[bk] === 'string' && /\.html$/.test(bk) && /Biology(\s|\u00a0|&nbsp;|<[^>]{1,80}>)+Masterclass/.test(V[bk])) V[bk] = V[bk].replace(/Biology((?:\s|\u00a0|&nbsp;|<\/?(?:b|span|strong|em|i|small|br|div|a)[^>]{0,80}>)+)Masterclass/g, 'Masterclass$1Academy'); } catch (e) {}
+    try { for (var bk in V) if (typeof V[bk] === 'string' && /\.(html|json|js)$/.test(bk) && /Biology(\s|\u00a0|&nbsp;|<[^>]{1,80}>)+Masterclass/.test(V[bk])) V[bk] = V[bk].replace(/Biology((?:\s|\u00a0|&nbsp;|<\/?(?:b|span|strong|em|i|small|br|div|a)[^>]{0,80}>)+)Masterclass/g, 'Masterclass$1Academy'); } catch (e) {}
     try { var pl = V['planner.html'], pi = pl ? pl.indexOf("BM.mine('plan'") : -1;
       if (pi > 0) { var a = pl.lastIndexOf('<script', pi), b = pl.indexOf('<\/script>', pi) + 9, m1 = pl.indexOf('<main class="wrap">'), m2 = pl.indexOf('</main>', m1) + 7;
         if (a > m2 && m1 > 0) V['planner.html'] = pl.slice(0, m1) + P9M + pl.slice(m2, a) + '<script>' + P9J + '<\/script>' + pl.slice(b); } } catch (e) {}
