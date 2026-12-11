@@ -483,7 +483,7 @@ body.bm-in #bmView{display:flex}#bmView .cur{opacity:.8}#bmView .cur:hover,#bmVi
   function codeRange(c) { var a = [], i, f = c === 'as' ? [1, 11] : c === 'a2' ? [12, 19] : c === 'al' ? [1, 19] : (c === 'ig' || c === 'ig1' || c === 'ig2') ? [101, 121] : null; if (f) for (i = f[0]; i <= f[1]; i++) a.push(i); return a; }
   function topicsFor(cls) {
     var T = {}, any = false, add = function (a, b) { for (var i = a; i <= b; i++) T[i] = 1; any = true; };
-    (cls || []).forEach(function (c) { if (c === 'as') add(1, 11); else if (c === 'a2') add(12, 19); else if (c === 'al') add(1, 19); else if (c === 'ig' || c === 'ig1' || c === 'ig2') add(101, 121); else if (/^ls\d$/.test(c) || /^f[mpsx]$/.test(c)) any = true; });
+    (cls || []).forEach(function (c) { if (c === 'as') add(1, 11); else if (c === 'a2') add(12, 19); else if (c === 'al') add(1, 19); else if (c === 'ig' || c === 'ig1' || c === 'ig2') add(101, 121); else if (/^ls\d$/.test(c) || /^(f[mpsx]|ph|ec|ma)$/.test(c)) any = true; });
     return any ? T : null;
   }
   function studentClass(p) {
