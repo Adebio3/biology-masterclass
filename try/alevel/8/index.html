@@ -294,6 +294,7 @@ a.card{position:relative}
   });
   document.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#"]'); if (a && !ok(a.getAttribute('href')) && a.getAttribute('href') !== '#top') { e.preventDefault(); modal(a.textContent.replace('🔒', '').trim().slice(0, 60)); } }, true);
   function mark() { [].forEach.call(document.querySelectorAll('a[href^="#lesson-"], a[href^="#lab-"], a[href="#quiz"], a[href="#games"]'), function (a) { var l = !ok(a.getAttribute('href')); a.classList.toggle('locked', l); a.classList.toggle('freebie', !l && a.getAttribute('href') !== '#home'); }); }
+  if (/^lesson-/.test(FREE.feat)) document.addEventListener('DOMContentLoaded', function () { [].forEach.call(document.querySelectorAll('#nav a[data-r=lesson]'), function (a) { a.setAttribute('href', '#' + FREE.feat); }); });
   new MutationObserver(mark).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', mark);
 })();</script></head><body><div class="freebar"><span>🎁 Free preview: <b>1 simulation</b> + <b>lesson 2</b> unlocked in this chapter</span><a href="../" target="_top">All chapters</a><a class="go" href="https://adebio3.github.io/biology-masterclass/demo.html" target="_top">🔓 Unlock everything</a></div><header class="top" id="top">
